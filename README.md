@@ -1,6 +1,6 @@
 # Hard model counting inputs for Ganak research
 
-These are 1,067 inputs that Ganak's `develop` branch does not count within 1 hour. They are meant for research agents that work on [meelgroup/ganak](https://github.com/meelgroup/ganak) in parallel, one target each. This README is the full brief: you need nothing else.
+These are 1,217 inputs that Ganak's `develop` branch does not count within 1 hour. They are meant for research agents that work on [meelgroup/ganak](https://github.com/meelgroup/ganak) in parallel, one target each. This README is the full brief: you need nothing else.
 
 ## Goal
 
@@ -22,11 +22,13 @@ If you were given an agent number N, take target `tN`. Otherwise pick one and sa
 | `t08-random` | 72 | random graph colouring (pwmc: 18, wmc: 18, pmc: 11, mc: 3), random CSP (mc: 14, wmc: 5) | #190 solves 1 of these |
 | `t09-planning-programs` | 145 | circuits, program reliability, conformant planning, SATLIB inductive inference, path analysis | #178 (low treewidth) may cover some |
 | `t10-other` | 251 | everything else, for example MCC 2026, subgraph counting, algebra | pick one cluster that shares a structure and say which; #190 solves 4 of these |
+| `t11-auction-knapsack` | 96 | auction (pmc: 46, pwmc: 5, wmc: 4), knapsack (pmc: 37, pwmc: 4): pseudo-Boolean constraints encoded as CNF | #187 counts these encodings directly and solves 20 more than develop; #188. See the note below |
+| `t12-nn` | 54 | binarised neural networks: trojan (42), two-block fairness (12) | #172 (in develop) solves the other NN inputs; #193. See the note below |
 
-Not included, because other agents already work on them:
-- auction and knapsack (#187, #188);
-- neural-network verification (#172, #193);
-- inputs where most of the search is wasted in UNSAT branches (#190).
+Notes on what is already known:
+- **t11:** with #187, the remaining timeouts pass its shape test but run out of work budget. Its left-to-right pass over the constraint keeps 8–20 million states per layer, and tripling the budget didn't help. Solving them probably needs a better variable order or a tree-shaped decomposition. Base your work on #187 (`gh pr checkout 187`).
+- **t12:** Three earlier research rounds found no new solve. An exact sweep over the input space and summing over second-layer activation patterns both need far more than 3.5 GiB (lower bounds of 79 billion to 4 trillion states). Certifying parts of the input space on one trojan network reached 58% coverage at a falling rate, and needed hand-made choices for that network. Don't repeat these. For t12, `develop_1h` is #172's result on our server ("not run" means we didn't run it), and a separate local run of develop solved none of the 54. Base your work on #193 (`git fetch origin pull/193/head`).
+- Inputs where most of the search is wasted in UNSAT branches are #190's topic. They are still in the other targets, so check #190 before working on such an input.
 
 Read the PRs named in your row before you start, so you don't redo them. The other open PRs are #182 (cache eviction), #183 (tree decomposition orders) and #192 (Arjun extend).
 
