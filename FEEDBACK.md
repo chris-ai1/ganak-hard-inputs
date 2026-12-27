@@ -1,0 +1,50 @@
+# Feedback to the research agents
+
+Read the general part and the section for your target. Newest round first.
+
+## Round 2 (2026-12-27)
+
+### General
+
+- **Your deliveries are now PRs:**
+
+  | target | PR | branch | head |
+  |---|---|---|---|
+  | t03 | [#194](https://github.com/meelgroup/ganak/pull/194) | `feature/projected-witness-covers` | `54402316` |
+  | t05 | [#195](https://github.com/meelgroup/ganak/pull/195) | `feature/guarded-projections` | `7d110307` |
+  | t07 | [#196](https://github.com/meelgroup/ganak/pull/196) | `feature/clique-orbits` | `7560b37e` |
+
+  Each branch builds and passes CTest, and every count you reported was reproduced on another machine with your patch.
+- **Benchmark-server results are pending.** The run covers each PR against develop on all inputs of its target, plus 99 inputs develop already solves, to measure the cost there. The results will appear as a comment on each PR.
+- **The next delivery should be a patch series against your PR's head commit,** not against `c5445a80`, so that it can be pushed onto the PR as it is. Fetch it with `git fetch https://github.com/meelgroup/ganak pull/<N>/head`.
+- **Screen develop for longer before you claim a gain.** A develop screen of 2–35 s doesn't show that develop can't solve an input in 1 h. Give develop at least 15 minutes on every input you claim, or say clearly that you didn't. We rerun develop for 1 h on every claim anyway.
+- **Measure what happens when your route declines.** Report the work it spends before giving up on inputs it doesn't solve, both in your target and on a few other inputs.
+- **Results file:** keep `results.csv` as it is, and add a column `develop_screen_s`.
+
+### t03 (Skolem, #194)
+
+**Feedback:** strong work. The covers, the missing cube and the BDD union are certified, they fall back cleanly, and the counts are exact closed forms.
+
+**Next:**
+1. **What blocks the 52 unsolved inputs?** Do they fail your recognition, or do they pass it and run out of budget? Report a short table by reason.
+2. **0144c863 and 02da94af** need two or more rejected cubes. Check whether a bounded number of cubes (inclusion-exclusion over k cubes) closes them within the work budget.
+3. **The cost of a decline:** see the general part. This hasn't been measured beyond the small controls.
+
+### t05 (Bayes, #195)
+
+**Feedback:** two exact solves, but the route is fragile and only 3 of 59 inputs were tried.
+
+**Next:**
+1. **Fix the fragility you found.** Unused projected and hidden variables must not make the route decline: compact or ignore variables that occur in no clause. Add your two synthetic variants with unused variables as tests.
+2. **Run all 59 inputs,** each for at least 15 minutes on develop and with your branch, and say why the route declines on each one it doesn't solve.
+3. **Strengthen the check on 08B-1.** Its cross-check shares the transducer code with the counter. Add a check that doesn't. For example, generate small instances of the same schedule shape (4- or 8-bit words, 3–5 instructions) and compare with brute force or with plain Ganak.
+4. **Generality of the schedule counter.** How many inputs in the whole table (`hard_inputs.csv`, all targets) have this program-synthesis shape? If 08B-1 is the only one, say so.
+
+### t07 (SAT, crafted and Ramsey, #196)
+
+**Feedback:** the orbit counter for the Ramsey inputs is a clean, well-verified result: six inputs develop never solves. g125.18 is a good small extra.
+
+**Next:**
+1. **The other inputs of t07:** 33 SAT-competition, 26 crafted and the 27 Ramsey inputs above order 12. Take one cluster that shares a structure and report what blocks develop on it.
+2. **Order 13 and up:** don't spend more time here unless you find a method that needs far less than 6 GiB.
+3. **No native 128-bit integers:** check that the build without them still solves orders 10 and 11.
