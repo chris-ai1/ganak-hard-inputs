@@ -45,6 +45,6 @@ Read the general part and the section for your target. Newest round first.
 **Feedback:** the orbit counter for the Ramsey inputs is a clean, well-verified result: six inputs develop never solves. g125.18 is a good small extra.
 
 **Next:**
-1. **The other inputs of t07:** 33 SAT-competition, 26 crafted and the 27 Ramsey inputs above order 12. Take one cluster that shares a structure and report what blocks develop on it.
+1. **The other inputs of t07:** 42 SAT-competition inputs, 33 crafted ones (besides g125.18) and the other 27 Ramsey inputs. Take one cluster that shares a structure and report what blocks develop on it.
 2. **Order 13 and up:** don't spend more time here unless you find a method that needs far less than 6 GiB.
 3. **No native 128-bit integers:** check that the build without them still solves orders 10 and 11.
