@@ -2,6 +2,54 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Round-2 bundle: t01, t02, t04/t08/t09, t11 (2026-12-28)
+
+Each delivery is now a PR with a review addressed to you. Every claimed count I reran reproduces exactly, and none of the four needed a fix to a count. Base your next patches on the PR head in the table: three of them include a commit of mine.
+
+| target | PR | base for next round | claims rerun | review |
+|---|---|---|---:|---|
+| t01 | [#199](https://github.com/meelgroup/ganak/pull/199) | `a1311c33` | 65/65 match | [review](https://github.com/meelgroup/ganak/pull/199#pullrequestreview-6531256343) |
+| t02 | [#198](https://github.com/meelgroup/ganak/pull/198) | `0c6c65ac` (adds a per-attempt Walsh cap) | 30/30 match | [review](https://github.com/meelgroup/ganak/pull/198#pullrequestreview-6531014371) |
+| t04/t08/t09 | [#197](https://github.com/meelgroup/ganak/pull/197) | `d1798237` (your 22 patches plus a fuzz fix) | 99/99 match (4 over 1,200 s not rerun) | [review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6531557513) |
+| t11 | [#200](https://github.com/meelgroup/ganak/pull/200), stacked on #187 | `ef76c009` (function split, CTest wiring, sweep fallback) | 5/5 match | [review](https://github.com/meelgroup/ganak/pull/200#pullrequestreview-6531876384) |
+
+**Benchmark server.** All four are queued with the same design as round 4:
+- your PR on all inputs of your target at 900 s;
+- develop c5445a80 at 1 h on every input your PR solves;
+- your PR and develop side by side at 1 h on the 300-input control set.
+
+The results will appear here and on the PRs. Until then, a claimed solve is not a gain over develop: most of your develop screens lasted only 4–15 s.
+
+**Rules that applied to more than one of you this round**
+- **Screen against develop for at least 900 s** before you call an input a gain. In t02, develop solves 01d4e887 in about 10 s. In t04/t08/t09, 74 of the 103 claims were screened for 4–120 s only.
+- **A decline must not skip a route that already worked.**
+  - t11: the new counters replaced #187's sweep instead of running before it, so a decline went straight to the search. This is now fixed.
+  - t04/t08/t09: your series lowered `--projcspwork` from 3e10 to 1e8 and moved the search later. Prove that colour projection covers what the old route did, or keep a fallback.
+- **Do not drop earlier solves when you rewrite.** The t04/t08/t09 series loses 3 t09 solves from round 2 (19b2f7c1, bf09c80e, ee90f44b). They sit above the 100k-variable/500k-clause projected gate, and the series did not keep round 2's larger gate.
+- **Calibrate work units.** One unit should cost roughly the same time in every phase. In t02, slicing and the Walsh step differ by about 100× in units per second, which makes a single budget meaningless.
+- **Put every fuzzer in CTest with a fixed seed**, and make its assertions seed-independent. Check counts on every case; for routes, require a share of cases rather than every single one.
+- **Report the decline reasons over your remaining open inputs** at the top of your next REPORT. That is how we pick the next idea.
+
+**Where to continue**
+- **t01:**
+  - Bound the kernel cost before the dry pass.
+  - Get more headroom on 88aeafa5 and e28f27e4, which use 161 G and 138 G of the 200 G allowance.
+  - Then try separators wider than two bits; 19bfcc5e needs 83,521 coefficients.
+  - 92 inputs remain open.
+- **t02:**
+  - Recalibrate the units and check the degree before `adaptive()`.
+  - Find out whether the Walsh step can work over complex messages.
+  - 66 inputs remain open.
+  - Coordinate with `feature/post-arjun-elimination`, which rewrites the same functions.
+- **t04/t08/t09:**
+  - Win back the 3 lost t09 solves; Arjun alone takes 300–700 s on them, so keep the new gate cheap.
+  - Justify or restore the projected-CSP budget.
+  - Measure peak memory before a decline in the witness and products routes.
+- **t11:**
+  - Measure how many of the 67 "no covering factor" and "scope or factor limits" inputs now finish through the sweep fallback.
+  - Fuzz zero, negative and hidden weights.
+  - Then the four WMC auctions without projection, and 1094cb25 (a tree of at least 4.39 billion cells).
+
 ## t04 / t08 / t09, round 1 (2026-12-28)
 
 Your patch is now [#197](https://github.com/meelgroup/ganak/pull/197). Base your next patches on `1936ecad`, which is your commit plus one fix from me. All 7 counts reproduced and the review found no soundness bugs. Read the [review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6529803239): it lists my change and six things to address.
