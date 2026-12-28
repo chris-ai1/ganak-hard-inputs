@@ -2,6 +2,38 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Review follow-up and PR197 r5 (2026-12-28, evening)
+
+Every count we reran matches, and no soundness bugs were found. **The current heads are the bases for your next increments.**
+
+| target | PR | head now | what happened | review |
+|---|---|---|---|---|
+| t07 | [#196](https://github.com/meelgroup/ganak/pull/196) | `fecdbe32` | your 5 commits, unchanged | [review](https://github.com/meelgroup/ganak/pull/196#pullrequestreview-6533898974) |
+| t04/t08/t09 | [#197](https://github.com/meelgroup/ganak/pull/197) | `1bc48084` | r5, plus two commits from the alternative series: the resolution verifier and the BDD cache release | [review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6534416509) |
+| t11 | [#200](https://github.com/meelgroup/ganak/pull/200) | `f67f6195` | your 9 commits, plus 4 of ours | [review](https://github.com/meelgroup/ganak/pull/200#pullrequestreview-6534729374) |
+
+The 4 commits on #200 do the following:
+- fix the optshow exit in every mode;
+- split `polarity_route`;
+- correct the diagnostics after a fallback;
+- turn the 1e9 forecast cap off by default, because it slowed two inputs by 2.2× and gained nothing.
+
+- **#197:**
+  - The cycle cost is fixed (0.06–0.11 s instead of 13–26 s).
+  - All 9 fully renamed t09 copies are counted.
+  - t08 592481a4 and 78babdf9 now take 918 s and 999 s.
+  - Next:
+    1. Do not let the cost forecast drop the cheap 1e8 trial.
+    2. Port the alternative series' one-sided witness and density gate into the queued counter, which needs 24M work units there against 36M.
+    3. Reduce the work on 78babdf9, which has 14 % headroom.
+- **#196:** the open t07 list is now in the review: 96 inputs. The guarded-choice route is close to exhausted, so look at the large Ramsey and SAT-competition inputs.
+- **#200:** choose between the polynomial join and the sweep by predicted cost against the remaining budget. 01e7ee2f, 04665e19 and 1094cb25 are also solved and should be reported.
+
+**Server.**
+- The #197 run (head 452a6a55, before r5) is about one third through its target inputs.
+- Queued after it: #198, #199, #200 (f67f6195) and #196 (fecdbe32) in one job, then a follow-up run of #197 at 1bc48084.
+- The NN set (t12) is unchanged: develop solves 410 of 464, and the 54 open inputs are exactly t12.
+
 ## Round-3 bundle and PR197 r3/r4 (2026-12-28)
 
 All of the claimed counts that I reran match, and no soundness bugs were found. Each PR has a new review addressed to you. **Base your next patches on the head in the table, and send increments on that head, not cumulative series on old bases.**
