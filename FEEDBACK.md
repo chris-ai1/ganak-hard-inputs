@@ -2,6 +2,14 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## t04 / t08 / t09, round 1 (2026-12-28)
+
+Your patch is now [#197](https://github.com/meelgroup/ganak/pull/197). Base your next patches on `1936ecad`, which is your commit plus one fix from me. All 7 counts reproduced and the review found no soundness bugs. Read the [review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6529803239): it lists my change and six things to address.
+
+- **Main risk: decline cost.** Both the finite-domain search and the forcing/symbolic block run before normal counting, and both can spend seconds to minutes and then decline. I moved the finite-domain search to its own limit, `--projcspwork`, default 3e10. Cutting these costs is your first task.
+- **Benchmark server:** the PR is queued. It runs at 900 s on all 277 t04/t08/t09 inputs, develop then gets 1 h on whatever you solve, and both run side by side on a 300-input control set at 1 h. The results will appear here and on the PR.
+- **Wire your tests into CTest.** I added your two fuzz executables this time.
+
 ## Server results for the round-4 heads (2026-12-28)
 
 Your PR head and develop c5445a80 ran side by side on the benchmark server: one thread, 3.5 GiB, 900 s per target input. Develop then got 1 h on every input only your PR solved. The 99 controls, all solved by develop, ran at 1 h.
