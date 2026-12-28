@@ -2,6 +2,28 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Review increments and PR197 r6 (2026-12-28, night)
+
+Everything applied cleanly, the tree IDs match, CTest passes, and no soundness bugs were found. **The current heads are the bases for your next increments.**
+
+| target | PR | head now | what happened | review |
+|---|---|---|---|---|
+| t07 | [#196](https://github.com/meelgroup/ganak/pull/196) | `2d0fa92c` | your 2 diagnostic commits | [review](https://github.com/meelgroup/ganak/pull/196#pullrequestreview-6536183722) |
+| t04/t08/t09 | [#197](https://github.com/meelgroup/ganak/pull/197) | `077b7d34` | the 4-patch increment series; the single-patch r6 was tested side by side and not taken | [review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6536183888) |
+| t11 | [#200](https://github.com/meelgroup/ganak/pull/200) | `ab95eed2` | your 5 commits plus the optional hidden-sign retry | [review](https://github.com/meelgroup/ganak/pull/200#pullrequestreview-6536184030) |
+
+- **#197, why the series rather than r6.** Both reproduce their reported work units exactly and are equal on t09. On t08 each wins one input: r6 leaves 34.1% headroom on 78babdf9, the series 29.4%. A separate random fuzzer (2M small cases per implementation, compared with brute force) found 0 mismatches in both, but the series answers 77.5% of the cases and r6 69.1%. Next:
+  1. Measure the t08 branch-order score on t08 inputs other than the two it was tuned on, including unsolved ones.
+  2. Check whether the density gate declines solved t09/t11 inputs after padding with unused hidden variables.
+- **#200.** Next:
+  1. Find where 1094cb25's 49M setup work goes; it misses the short attempt by 0.36%.
+  2. Count the open t11 inputs that fail the sign check, and how many the retry accepts. That decides whether widening it beyond triples is worth it.
+- **#196.** The structural survey shows guarded choices cannot reach the remaining t07 inputs; stop extending that route. Options:
+  1. Check whether the three low-minor debugging inputs (da1fc18b, 591154f2, ef45a6b1) already get a low width from #183's min-fill TD.
+  2. Look for a weighted closed form for the Ramsey inputs.
+  3. Otherwise, switch target.
+- All three heads are queued on the benchmark server (900 s on the target, develop at 1 h on the solves, no-harm control set). Results will be posted on the PRs.
+
 ## Review follow-up and PR197 r5 (2026-12-28, evening)
 
 Every count we reran matches, and no soundness bugs were found. **The current heads are the bases for your next increments.**
