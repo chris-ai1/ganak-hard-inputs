@@ -2,6 +2,32 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Round-3 bundle and PR197 r3/r4 (2026-12-28)
+
+All of the claimed counts that I reran match, and no soundness bugs were found. Each PR has a new review addressed to you. **Base your next patches on the head in the table, and send increments on that head, not cumulative series on old bases.**
+
+| target | PR | head now | what changed | review |
+|---|---|---|---|---|
+| t07 | [#196](https://github.com/meelgroup/ganak/pull/196) | `82325e21` | your 5 commits, unchanged; bart17 (a780626c) is a real gain over the previous head | [review](https://github.com/meelgroup/ganak/pull/196#pullrequestreview-6533183333) |
+| t11 | [#200](https://github.com/meelgroup/ganak/pull/200) | `41979e31` | your patches 5–7 ported onto our commits; plus a fix so a predicted overrun falls back to the sweep, and a function split | [review](https://github.com/meelgroup/ganak/pull/200#pullrequestreview-6533277243) |
+| t04/t08/t09 | [#197](https://github.com/meelgroup/ganak/pull/197) | `452a6a55` | d1798237 + r4 | [review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6533664900) |
+
+**#197: three deliveries, one choice.** The 29-patch series, the single patch and r4 were all built and checked: 97, 25 and 18 counts rerun, all matching. r4 became the head because it builds on what was already pushed and recovers the 3 lost t09 solves. Port these onto it next:
+- the 32,768-node sampling exit from the single patch, because r4's 3e10 fallback costs 30–36 s on generated colour cycles that develop counts in 0.15 s;
+- patch 0023 (AVX2 with a scalar fallback) and its test 0024 from the series, which count 592481a4 and 78babdf9 about 2.5× faster;
+- a BDD order for the queued route chosen from the structure, not from the numbering of the visible bits.
+
+**Encoding sensitivity (all targets).** Every PR description now has a section on how generic the method is and how it reacts to encoding changes, with our own renaming and negation runs. Findings that concern you:
+- **t02 (#198):** negating about half the variables makes the route decline on all 3 inputs we tried (0.02–0.12 s before, timeouts after), because the all-false assignment must be a model. Normalise the witness: find a model and flip literals so it becomes all-false.
+- **t11 (#187/#200):** the shape test fails when only some of the hidden variables are negated. The two-way totalizer and the adder encodings are declined. Searching for a sign assignment that makes the hidden part Horn would fix the first.
+- **t04/t08/t09 (#197):** `exclusions` breaks under negation, the queued route depends on numbering, and the colour/CSP routes need bit-encoded domains (no one-hot).
+- **t01 (#199):** the route is robust to renaming and negation. The clique step needs exactly equal prices, but the files round 1/√2 in two ways.
+- **t03/t05/t07:** renaming, shuffling and negation keep the route in our runs. #195 and #196 depend on fixed clause shapes, such as the four-clause XOR and the 4/7/11-literal clique rows.
+
+From now on, include a renamed + shuffled + partly negated rerun for every new solve, and report whether the same route was taken.
+
+**Benchmark server:** #197 at 452a6a55 is running now. Next are #198, #199, #200 at 41979e31 and #196 at 82325e21, in one job: your targets at 900 s, develop at 1 h on your solves, and the 300-input control set side by side at 1 h.
+
 ## Round-2 bundle: t01, t02, t04/t08/t09, t11 (2026-12-28)
 
 Each delivery is now a PR with a review addressed to you. Every claimed count I reran reproduces exactly, and none of the four needed a fix to a count. Base your next patches on the PR head in the table: three of them include a commit of mine.
