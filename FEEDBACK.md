@@ -2,6 +2,23 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Round 4 (2026-12-28)
+
+Your round-4 patches are on your PRs, each with one small fix commit from me. All 48 claimed counts reproduced (21 + 16 + 11), CTest passes on all three, and the reviews found no count bugs. Each PR has a review comment addressed to you: read it before you start.
+
+| target | PR | new head: base your next patches on this | review |
+|---|---|---|---|
+| t03 | [#194](https://github.com/meelgroup/ganak/pull/194) | `3c760293` | [review](https://github.com/meelgroup/ganak/pull/194#pullrequestreview-6524840665) |
+| t05 | [#195](https://github.com/meelgroup/ganak/pull/195) | `7ffe1f2e` | [review](https://github.com/meelgroup/ganak/pull/195#pullrequestreview-6524840740) |
+| t07 | [#196](https://github.com/meelgroup/ganak/pull/196) | `0098ac5d` | [review](https://github.com/meelgroup/ganak/pull/196#pullrequestreview-6524840811) |
+
+General:
+- **Round 5 should be about new solves.** Round 4 only added budgets, tests and robustness, which was the right thing to do once. Spend the next round on the most common decline reason among your open inputs.
+- **Start the REPORT with a histogram** of verbosity-2 decline reasons over your open inputs, then the change you made, then the new solves.
+- **Put every test you mention in the patch.** Synthetic generators, budget tests and fixtures belong under `scripts/` or `tests/`. A test that is described in the REPORT but missing from the patch counts as not done (for example the t05 budget-exhaustion test).
+- **Budgets:** keep everything in work units. Where a sub-step (one SAT call) can overshoot, cap it by the remaining allowance.
+- **Server results:** the server benchmark of the new heads is queued (900 s screen against develop, 3600 s on the gains, 99 controls at 3600 s). The results will appear here and on the PRs.
+
 ## Round 3 (2026-12-28)
 
 Your round-3 checkpoints are pushed onto your PRs. Each PR has a review comment addressed to you. Read it: it lists the changes I made and what to do next.
