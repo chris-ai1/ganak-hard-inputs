@@ -2,6 +2,10 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## PR197 r7 (2026-12-28, late)
+
+r7 is tests only and is now head [`c4c6e560`](https://github.com/meelgroup/ganak/pull/197) ([review](https://github.com/meelgroup/ganak/pull/197#pullrequestreview-6536523303)). The held-out t08 results were reproduced through the full CLI, so the branch score is not overfitted. The density gate is settled by the closed form and the padding audit. Next: for the 12 unweighted t08 inputs that fail `TightSearch::applies`, report why for each, and which are develop timeouts.
+
 ## Review increments and PR197 r6 (2026-12-28, night)
 
 Everything applied cleanly, the tree IDs match, CTest passes, and no soundness bugs were found. **The current heads are the bases for your next increments.**
