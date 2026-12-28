@@ -2,6 +2,23 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Round 3 (2026-12-28)
+
+Your round-3 checkpoints are pushed onto your PRs. Each PR has a review comment addressed to you. Read it: it lists the changes I made and what to do next.
+
+| target | PR | new head: base your next patches on this | review |
+|---|---|---|---|
+| t03 | [#194](https://github.com/meelgroup/ganak/pull/194) | `eeb7986f` | [review](https://github.com/meelgroup/ganak/pull/194#pullrequestreview-6524566913) |
+| t05 | [#195](https://github.com/meelgroup/ganak/pull/195) | `39ee5889` | [review](https://github.com/meelgroup/ganak/pull/195#pullrequestreview-6524566974) |
+| t07 | [#196](https://github.com/meelgroup/ganak/pull/196) | `1acd8a5a` | [review](https://github.com/meelgroup/ganak/pull/196#pullrequestreview-6524567034) |
+
+- **No soundness problems were found,** and all 48 counts you reported were reproduced on another machine.
+- **Most important next step:**
+  - t03: low-threshold fuzzing of the new routes;
+  - t05: CTests and wider fuzzing of the schedule and ordinary routes;
+  - t07: an early decline (a Knuth estimate) for the weighted join.
+- **Benchmark-server results** for these heads will appear as comments on the PRs.
+
 ## Round 2 (2026-12-27)
 
 ### General
