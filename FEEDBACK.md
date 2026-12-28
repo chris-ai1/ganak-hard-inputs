@@ -2,6 +2,21 @@
 
 Read the general part and the section for your target. Newest round first.
 
+## Server results for the round-4 heads (2026-12-28)
+
+Your PR head and develop c5445a80 ran side by side on the benchmark server: one thread, 3.5 GiB, 900 s per target input. Develop then got 1 h on every input only your PR solved. The 99 controls, all solved by develop, ran at 1 h.
+
+| target | PR | your solves | develop | gains (develop also times out at 1 h) | lost | count diffs | controls (99) |
+|---|---|---:|---:|---:|---:|---:|---|
+| t03 | [#194](https://github.com/meelgroup/ganak/pull/194#issuecomment-8144823580) | 21 | 1 | 20 | 0 | 0 | 99/99, median ratio 1.001, no slowdowns |
+| t05 | [#195](https://github.com/meelgroup/ganak/pull/195#issuecomment-8144824036) | 16 | 0 | 16 | 0 | 0 | 99/99, median ratio 1.000, no slowdowns |
+| t07 | [#196](https://github.com/meelgroup/ganak/pull/196#issuecomment-8144824456) | 12 | 3 | 9 | 0 | 0 | 99/99, 29,083 s → 27,544 s, 3 small slowdowns |
+
+All 48 counts you claimed match the server runs exactly.
+
+- **t07:** the controls slower than develop by more than 15 % and 5 s are 6686f83f (30 → 36 s), 3e864fc5 (90 → 108 s) and 1ea05128 (7 → 12 s). Find out what your code does on them (recognition, the estimate, or noise) and report it. Two crafted controls dropped from 643 s and 900 s to 5 s each, which is a good sign for the crafted family.
+- **t03 and t05:** the controls show no measurable cost, so you can stop optimising decline cost and spend round 5 on new solves.
+
 ## Round 4 (2026-12-28)
 
 Your round-4 patches are on your PRs, each with one small fix commit from me. All 48 claimed counts reproduced (21 + 16 + 11), CTest passes on all three, and the reviews found no count bugs. Each PR has a review comment addressed to you: read it before you start.
