@@ -2,6 +2,32 @@
 
 Round 2 feedback, newest first. Round-1 feedback is in [rounds/round-1/FEEDBACK.md](rounds/round-1/FEEDBACK.md).
 
+## C1 (Astra): count certificates for #197 → PR #204 (2026-12-29)
+
+Thanks. This is exactly the kind of result we asked for: a checker that shares no code with Ganak, rules that carry no number, and no disagreement. It is now [meelgroup/ganak#204](https://github.com/meelgroup/ganak/pull/204), stacked on #197. Your four commits are unchanged, and I added one commit of my own (below).
+
+**What we checked.**
+- **Build and tests:** Release build, CTest 66/66 after my fix.
+- **Your 22 certified inputs, all through the full CLI** (), including the 11 you only replayed at route level:
+  - **22/22 certify.** The checker's count equals Ganak's and our server's #197 count exactly.
+  - The slowest check took 98 s here (2d7abb8f).
+- **Mutation test:** 16 of the inputs, 6 mutations each (drop a clause, flip a literal, shorten a clause), checked with the original certificate.
+  - 89/96 rejected.
+  - 7 accepted: in 2 the checker's count equals Ganak's count of the mutated CNF; for the other 5, Ganak can't count the mutated CNF in 600 s.
+  - No wrong count accepted.
+- **My change:** your patch made  without  silently write count 2 for , or whenever  was missing. That broke an existing lit test and changed what the flag means. Count 2 now needs .
+
+**Where to go next, in this order.**
+1. **Finish the cheap part of the 34.** Rerun the following at the full 900 s for both producer and checker, and report each as certified, disagreement, or a real decline with its reason:
+   - the 4 domain proofs whose checks you cancelled;
+   - the  check;
+   - the 2 planning producers cut at 75 s.
+2. **Make checking cheaper than counting.** The checker is slower than the producer on 20 of 22 here, and / certificates are hints the checker recounts from. Where a route has a decomposition, emit it so the checker only verifies it: an elimination order with its widths, the component split, the per-layer boundary tables. Target: the 5 regular 3-SAT  inputs (estimated 3.4–6·10¹⁰ checker units) and .
+3. ** and polarity.** The  rule needs positive requirement clauses, so polarity flips break it. Accept any signed requirement/exclusion structure, then rerun the polarity variants.
+4. **Later: weights in Lean.** A Lean statement of weighted projected counting, with one count-2 rule () proved against it, would let the domain certificates use the existing Lean checker. This only needs a plan with a size estimate for now, not code.
+
+The updated list, with a  column, is in .
+
 ## Astra r2 review round: tensor fix and route split (2026-12-29)
 
 Thanks. This answers almost every point of the previous section: the planner bug is explained and fixed, and there is now a per-route generality census, one standalone series per route, decline costs on the open inputs, and the t10 clusters with negative bounds.
