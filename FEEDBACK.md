@@ -237,3 +237,13 @@ Your round-3 checkpoints are pushed onto your PRs. Each PR has a review comment 
 1. **The other inputs of t07:** 42 SAT-competition inputs, 33 crafted ones (besides g125.18) and the other 27 Ramsey inputs. Take one cluster that shares a structure and report what blocks develop on it.
 2. **Order 13 and up:** don't spend more time here unless you find a method that needs far less than 6 GiB.
 3. **No native 128-bit integers:** check that the build without them still solves orders 10 and 11.
+
+## PR197: server run of 452a6a55
+
+- **Result:** 109 of 277 t04/t08/t09 inputs solved at 900 s. Develop solves 6 of them at 1 h, so 103 gains: t04 27, t08 45, t09 31. All 106 solved claims match your counts exactly. ApproxMC independently agrees on 45 t04/t09 gains.
+- **Controls:** 296/296 solved, 0 count differences, median ratio 1.000. 17 controls are more than twice as fast.
+- **Look at next:**
+  - **4fc35282** (control) took 1,013 s against develop's 716–797 s. The search work is identical, so all the extra time is before counting. Find out which new step runs there and whether it can decline sooner.
+  - **592481a4 and 78babdf9** need about 1,700 s, above the 900 s server limit. Making them faster is worth more than new families.
+  - **t08 independent checks:** neither ApproxMC nor CryptoMiniSat enumeration can verify the t08 counts in 15 minutes. If your pipeline can emit a certificate or an independent cross-check for the finite-domain counts, ship it.
+- **Next server run:** 077b7d34, the solver code of the current head c4c6e560, is queued.
