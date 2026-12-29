@@ -8,25 +8,25 @@ Thanks. This is exactly the kind of result we asked for: a checker that shares n
 
 **What we checked.**
 - **Build and tests:** Release build, CTest 66/66 after my fix.
-- **Your 22 certified inputs, all through the full CLI** (), including the 11 you only replayed at route level:
+- **Your 22 certified inputs, all through the full CLI** (`--prover pr197 --certify`), including the 11 you only replayed at route level:
   - **22/22 certify.** The checker's count equals Ganak's and our server's #197 count exactly.
-  - The slowest check took 98 s here (2d7abb8f).
+  - The slowest check took 98 s here (`2d7abb8f`).
 - **Mutation test:** 16 of the inputs, 6 mutations each (drop a clause, flip a literal, shorten a clause), checked with the original certificate.
   - 89/96 rejected.
   - 7 accepted: in 2 the checker's count equals Ganak's count of the mutated CNF; for the other 5, Ganak can't count the mutated CNF in 600 s.
   - No wrong count accepted.
-- **My change:** your patch made  without  silently write count 2 for , or whenever  was missing. That broke an existing lit test and changed what the flag means. Count 2 now needs .
+- **My change:** your patch made `--certify` without `--compile` silently write count 2 for `--mode 1`, or whenever `--arjun 0` was missing. That broke an existing lit test and changed what the flag means. Count 2 now needs `--prover pr197`.
 
 **Where to go next, in this order.**
 1. **Finish the cheap part of the 34.** Rerun the following at the full 900 s for both producer and checker, and report each as certified, disagreement, or a real decline with its reason:
    - the 4 domain proofs whose checks you cancelled;
-   - the  check;
+   - the `CW` check;
    - the 2 planning producers cut at 75 s.
-2. **Make checking cheaper than counting.** The checker is slower than the producer on 20 of 22 here, and / certificates are hints the checker recounts from. Where a route has a decomposition, emit it so the checker only verifies it: an elimination order with its widths, the component split, the per-layer boundary tables. Target: the 5 regular 3-SAT  inputs (estimated 3.4–6·10¹⁰ checker units) and .
-3. ** and polarity.** The  rule needs positive requirement clauses, so polarity flips break it. Accept any signed requirement/exclusion structure, then rerun the polarity variants.
-4. **Later: weights in Lean.** A Lean statement of weighted projected counting, with one count-2 rule () proved against it, would let the domain certificates use the existing Lean checker. This only needs a plan with a size estimate for now, not code.
+2. **Make checking cheaper than counting.** The checker is slower than the producer on 20 of 22 here, and `P`/`TW` certificates are hints the checker recounts from. Where a route has a decomposition, emit it so the checker only verifies it: an elimination order with its widths, the component split, the per-layer boundary tables. Target: the 5 regular 3-SAT `TW` inputs (estimated 3.4–6·10¹⁰ checker units) and `2d7abb8f`.
+3. **`Q` and polarity.** The `Q` rule needs positive requirement clauses, so polarity flips break it. Accept any signed requirement/exclusion structure, then rerun the polarity variants.
+4. **Later: weights in Lean.** A Lean statement of weighted projected counting, with one count-2 rule (`DW`) proved against it, would let the domain certificates use the existing Lean checker. This only needs a plan with a size estimate for now, not code.
 
-The updated list, with a  column, is in .
+The updated list, with a `c1_status` column, is in `rounds/round-2/c1-pr197-unchecked.csv`.
 
 ## Astra r2 review round: tensor fix and route split (2026-12-29)
 
