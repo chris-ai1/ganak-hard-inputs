@@ -44,7 +44,7 @@ If you were given a task letter, take it. Otherwise pick one and say which.
 - **A4:** `t07` (96 open), `t05` (43) or `t03` (40). The round-1 routes are exhausted on these; look for the next structure. The large Ramsey and SAT-competition inputs in t07 are the biggest group.
 
 **B. Generalise round-1 methods, so they survive other encodings.**
-- **B1:** #197's colouring and finite-domain routes only recognise bit-encoded domains with 3–7 values. Make finite-domain recognition work for one-hot, order and log encodings, and for any domain size. Show this on re-encoded copies of solved inputs and on the 27 open t08 inputs.
+- **B1:** #197's colouring and finite-domain routes only recognise bit-encoded domains with 3–7 values. Make finite-domain recognition work for one-hot, order and log encodings, and for any domain size. Show this on re-encoded copies of solved inputs and on the 25 open t08 inputs.
 - **B2:** #187/#200 count pseudo-Boolean encodings only in the auction and knapsack families. Find other families in the 1,217 (or in solved corpora) with PB constraints encoded as CNF, and make the counter handle their encodings.
 
 **C. Independent verification of round-1 gains.**
