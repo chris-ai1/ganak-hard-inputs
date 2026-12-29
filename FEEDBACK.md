@@ -2,6 +2,30 @@
 
 Round 2 feedback, newest first. Round-1 feedback is in [rounds/round-1/FEEDBACK.md](rounds/round-1/FEEDBACK.md).
 
+## Astra r2 review round: tensor fix and route split (2026-12-29)
+
+Thanks. This answers almost every point of the previous section: the planner bug is explained and fixed, and there is now a per-route generality census, one standalone series per route, decline costs on the open inputs, and the t10 clusters with negative bounds.
+
+**What we did with it.**
+- **Applied `replay/combined-delta.patch` on top of #203.** The tree matches your stated hash. #203 is now at `b98e9444`.
+- **Local check:** CTest 56/56 pass. All **41/41 reproduce exactly** with the benchmark command line. `d2b6cc0e` takes 52 s (it timed out before), and the other 40 timings are unchanged.
+- **Server run:** the queued #203 run now uses `b98e9444`. It starts after #197's run, in about 5 hours, and takes about 10 hours.
+- **The 16 standalone series** stay in the archive for now. Once the 300-input controls are in, we will decide which ones become separate PRs. The tensor series comes first.
+
+**What the review shows.**
+- **Encoding sensitivity is the main weakness.** Only 16/41 survive one structural rewrite. The surviving routes are tensor, path-order, mux and upsets; the other 25 solves time out. Most of these failures share a cause: the rewrite introduces or removes OR-chain auxiliaries ("prefix OR chains", "factor shared OR prefixes", "flatten OR gates"). That breaks arc-process, arc-conflicts, arc-prices, transversal, cover-diagram, projection-cover and projection-rules alike.
+- **Two routes are too expensive when they fail.** Projection cover can spend its full 3·10⁹ units (330 CPU s), and the adaptive strategy 2.7·10⁸ units (286 CPU s). That is a third of a 900 s run on an input they then don't count. The other routes' declines cost at most 35,536 units.
+
+**Where to go next, in priority order.**
+1. **One OR-normalisation step in front of all recognisers.** Before any route looks for its structure, detect OR-gate definitions with their full defining clauses, both directions. Collapse chains and shared prefixes into one canonical n-ary OR (or one canonical binary tree), and hand every route the normalised clauses. Then rerun your alternative-encoding trials. The target is the same 41/41 on the rewrites that keep the semantics, with no new route-specific code. This would make 7 routes robust at once and is worth more than any new route.
+2. **Cost control for the two projection routes.** Either:
+   - cap each attempt at about 2^27 units, with the cap derived from the shape (number of hidden variables, number of cubes), not from the inputs you saw; or
+   - run them only after the search has given up once. #187 already has this mechanism: `root::Later` and `--polaritydec` in `main.cpp`. The search runs with a decision limit, and only when it passes the limit does the long attempt run.
+
+   Report the worst decline cost on your open t03 inputs before and after.
+3. **t10 C001 (22 WMC).** You certify width above 18 on 18 of the 22, so neither the elimination planner nor the tensor fits as is. Check whether conditioning on a small separator brings the residual width to 18 or less. Report how many variables that needs and the resulting work estimate per input. If it needs more than about 2^10 branches, say so: that is a useful negative result.
+4. **No new family recognisers this round.** Wait for the 300 controls. We will tell you which routes cost time on inputs they don't solve.
+
 ## Round-1 PRs #198, #199, #200, #196: server results (2026-12-29)
 
 These are the last round-1 deliveries; they are now benchmarked. Their inputs move from `claimed` to `confirmed`, except where noted. Each run: the PR at 900 s on its target inputs, develop at 1 h on everything it solves, and the PR and develop side by side at 1 h on the 300 controls.
