@@ -25,9 +25,9 @@ id,target,status,prs,best_s
 01593d39f693c8cf36a0,t03-skolem,open,,
 016611af59f5a934ad99,t08-random,confirmed,#197,364.9
 01749cf74795cb3295e8,t06-crypto-bitvector,confirmed,#190,2718.7
-019af7abfae8a0929d45,t02-quantum,develop,,
+019af7abfae8a0929d45,t02-quantum,develop,,742.0
 01cbdffbca03fb1bbc49,t09-planning-programs,open,,
-01d4e887e9b17587f042,t02-quantum,develop,,
+01d4e887e9b17587f042,t02-quantum,develop,,15.7
 01dc7f446d141d218a22,t02-quantum,open,,
 01f2e4e45c25110898b4,t02-quantum,confirmed,#198,0.8
 01f9bd08520e3fbac944,t04-qbf-qif,open,,
@@ -568,7 +568,7 @@ id,target,status,prs,best_s
 6eb936ce590c4fb2b305,t10-other,open,,
 6ef9e96724b039a20cda,t01-track5b-complex,open,,
 6f61001da29fd7848fc5,t01-track5b-complex,open,,
-6f6e6393b10e3f2e57f0,t07-sat-crafted-ramsey,develop,,
+6f6e6393b10e3f2e57f0,t07-sat-crafted-ramsey,develop,,601.3
 6f9321e4680ee5cf3084,t01-track5b-complex,confirmed,#199,0.9
 6fc647a12c0bd99f4dff,t10-other,open,,
 6fe9fcc8be06a8964793,t02-quantum,open,,
@@ -648,7 +648,7 @@ id,target,status,prs,best_s
 80e86a4ea2f66a1617cb,t08-random,confirmed,#197,274.1
 8102c2e88f2d50bd8407,t10-other,open,,
 81152239e2958ca48fff,t01-track5b-complex,open,,
-81780143b7bec87f9d16,t07-sat-crafted-ramsey,develop,,
+81780143b7bec87f9d16,t07-sat-crafted-ramsey,develop,,0.8
 8188e5fc5a4be0a6c31d,t02-quantum,open,,
 81d18a890b8e80f877b2,t09-planning-programs,open,,
 820d30562c05f619b80a,t08-random,open,,
@@ -676,7 +676,7 @@ id,target,status,prs,best_s
 87dd3df4ddd58e12e19a,t10-other,open,,
 87e30440b09dff4c7bb4,t07-sat-crafted-ramsey,open,,
 8831e49c7fc000e26eff,t09-planning-programs,open,,
-8862ae4591a45ba2b211,t02-quantum,develop,,
+8862ae4591a45ba2b211,t02-quantum,develop,,2097.3
 88aeafa532bc13c140c5,t01-track5b-complex,confirmed,#178 #199,96.4
 88defc6bbf97c08aaea1,t05-bayes,open,,
 890eee36a3b76a881792,t01-track5b-complex,open,,
@@ -806,7 +806,7 @@ ac7f6fb54911c49fba3a,t01-track5b-complex,open,,
 acede5f7d4292aa04c94,t01-track5b-complex,open,,
 ad0ecbbd1db56d5b7340,t01-track5b-complex,open,,
 ad2cab78b96920baefa2,t08-random,confirmed,#197,74.2
-ad491a0e3f06ca2c6b21,t02-quantum,develop,,
+ad491a0e3f06ca2c6b21,t02-quantum,develop,,7.4
 ada96e947426bf5532be,t07-sat-crafted-ramsey,open,,
 ae424b4e82080eafe322,t08-random,confirmed,#197,581.2
 af550c8fef3aa4484635,t03-skolem,open,,
@@ -872,7 +872,7 @@ c2409f747cd0530bbfc8,t10-other,open,,
 c256fadd43cc7ad6ee6e,t01-track5b-complex,confirmed,#199,3.6
 c28df23ba667a3fecd89,t01-track5b-complex,confirmed,#199,17.9
 c3d0431012030ebb1647,t05-bayes,open,,
-c408b308936fb0858f35,t07-sat-crafted-ramsey,develop,,
+c408b308936fb0858f35,t07-sat-crafted-ramsey,develop,,0.0
 c42e0525e30a2e3f7ba1,t01-track5b-complex,confirmed,#199,11.1
 c447475816cc6c3e6f74,t10-other,open,,
 c475214ab314df32e23c,t01-track5b-complex,open,,
@@ -1127,7 +1127,7 @@ ffeca4526df1ff010092,t10-other,open,,
 5b234ecec58670f40890,t11-auction-knapsack,open,,
 5cd1a9410c6aea01caac,t11-auction-knapsack,confirmed,#200,77.2
 5e45c2b58f5ebca2dea1,t11-auction-knapsack,open,,
-5f5c612240c99628ab24,t11-auction-knapsack,develop,,
+5f5c612240c99628ab24,t11-auction-knapsack,develop,,1891.7
 62f3e9aa408c9f6c41a0,t11-auction-knapsack,open,,
 6ab864c7178d47070915,t11-auction-knapsack,confirmed,#187 #200,0.3
 6d6fecb662928a31dec8,t11-auction-knapsack,open,,

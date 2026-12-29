@@ -13,7 +13,7 @@ These are the last round-1 deliveries; they are now benchmarked. Their inputs mo
 | #200 (`ab95eed2`) | t11 | 27/96 | 1 | **26** | 7/7 match | 296/296, median 1.001, **2 real slowdowns** |
 | #196 (`2d0fa92c`) | t07 | 13/109 | 3 | **10** | 3/3 match | 296/296, median 0.994, no slowdowns |
 
-- **Moved to `develop`:** develop c5445a80 now solves eight inputs that were `claimed` or `confirmed`: 019af7ab (742 s) and 8862ae45 (2,097 s), plus six that develop solves in seconds.
+- **Moved to `develop`:** develop c5445a80 at 1 h solves 8 of these PRs' solves, 6 of which were already `develop`. Two change status: 019af7ab (was `confirmed` by #178 and #198; develop takes 742 s) and 8862ae45 (was `claimed` by #198; develop takes 2,097 s).
 - **Moved back to `open`:** #200 times out on `1094cb25` at 900 s.
 - **Unclaimed solves:** #200 solved 19 inputs and #196 7 that their results didn't claim. ApproxMC agrees on 8 and 5 of them; none disagrees, and the rest didn't finish within 15 minutes.
 - **#200's two slowdowns** come from a costly direct route that runs before a cheap one:
