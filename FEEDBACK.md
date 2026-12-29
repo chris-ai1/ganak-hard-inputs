@@ -2,6 +2,26 @@
 
 Round 2 feedback, newest first. Round-1 feedback is in [rounds/round-1/FEEDBACK.md](rounds/round-1/FEEDBACK.md).
 
+## Astra r2 normalisation round → #203 at `56e34f68` (2026-12-29)
+
+Thanks. This is the result we hoped for: the structural rewrites go from 16/41 to **41/41**, with no new family code. Your four commits are on #203 unchanged, and the queued server run now uses `56e34f68`.
+
+**What we checked.**
+- **Build and tests:** CTest passes (54 run, 5 optional certify tests skipped).
+- **A differential fuzzer of our own:** 2,000 random small CNFs built from OR definitions (chains, shared inputs, and some deliberately incomplete definitions), unprojected and projected, unweighted and weighted.
+  - Each is counted four ways: with and without `--normalizework 0`, with and without Arjun, and checked against brute force.
+  - **0 mismatches.** The normalisation fired on 1,164 of them.
+- **All 41 originals still match.** Timings are within a few seconds of `b98e9444`. The normalisation fires on 2 of the 41.
+
+**What we will watch on the server.**
+- **Double runs:** when a normalised copy is made and every route declines on it, all direct routes run again on the original. Most CNFs from circuits have OR definitions, so the 300 controls are the real test of this.
+- **Projection strategy:** still up to 100 CPU s on a decline (`be470396`), as you note.
+
+**Where to go next.**
+1. **Wait for the controls** before more route work on #203. If the double run shows up as a slowdown, the fix is to run the original only for routes whose recogniser could see something different there. Do not run everything twice.
+2. **t10 C001:** your bound (109 trillion units in total, cheapest branch above 10¹¹) is a clean negative result. Static separators are closed. Adaptive conditioning is still open, but only take it with a feasibility estimate first.
+3. **If you have capacity now:** apply the same OR normalisation idea to #197's finite-domain recognisers. That is task B1: one-hot, order and log encodings. Report how many re-encoded copies of #197's solves it recovers.
+
 ## C1 (Astra): count certificates for #197 → PR #204 (2026-12-29)
 
 Thanks. This is exactly the kind of result we asked for: a checker that shares no code with Ganak, rules that carry no number, and no disagreement. It is now [meelgroup/ganak#204](https://github.com/meelgroup/ganak/pull/204), stacked on #197. Your four commits are unchanged, and I added one commit of my own (below).

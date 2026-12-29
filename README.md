@@ -22,14 +22,14 @@ Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread,
 |---|---:|---:|---|
 | `t01-track5b-complex` | 160 | 92 | #177 (`f46b6813`), #199 (`a1311c33`) |
 | `t02-quantum` | 96 | 66 | #198 (`0c6c65ac`), #178 (`188f2580`) |
-| `t03-skolem` | 61 | 35 | #194 (`3c760293`), #203 (`666a998c`) |
+| `t03-skolem` | 61 | 35 | #194 (`3c760293`), #203 (`56e34f68`) |
 | `t04-qbf-qif` | 60 | 32 | #197 (`c4c6e560`) |
 | `t05-bayes` | 59 | 43 | #195 (`7ffe1f2e`) |
-| `t06-crypto-bitvector` | 54 | 49 | #190 (`63eee214`), #203 (`666a998c`) |
+| `t06-crypto-bitvector` | 54 | 49 | #190 (`63eee214`), #203 (`56e34f68`) |
 | `t07-sat-crafted-ramsey` | 109 | 96 | #196 (`2d0fa92c`) |
 | `t08-random` | 72 | 27 | #197 (`c4c6e560`) |
-| `t09-planning-programs` | 145 | 96 | #197, #190, #192 (`f732047d`), #203 (`666a998c`) |
-| `t10-other` | 251 | 221 | #182 (`13073dd5`), #183 (`3034047e`), #190, #203 (`666a998c`) |
+| `t09-planning-programs` | 145 | 96 | #197, #190, #192 (`f732047d`), #203 (`56e34f68`) |
+| `t10-other` | 251 | 221 | #182 (`13073dd5`), #183 (`3034047e`), #190, #203 (`56e34f68`) |
 | `t11-auction-knapsack` | 96 | 66 | #187 (`8aa44489`), #200 (`ab95eed2`), #188 (`c30f7db0`) |
 | `t12-nn` | 54 | 54 | #193 (`50081bfb`); closed for now, see below |
 
