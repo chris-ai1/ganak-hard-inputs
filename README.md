@@ -1,36 +1,59 @@
-# Hard model counting inputs for Ganak research
+# Hard model counting inputs for Ganak research: round 2
 
-These are 1,217 inputs that Ganak's `develop` branch does not count within 1 hour. They are meant for research agents that work on [meelgroup/ganak](https://github.com/meelgroup/ganak) in parallel, one target each. This README is the full brief: you need nothing else.
+These are 1,217 inputs that Ganak's `develop` branch does not count within 1 hour. They are meant for research agents that work on [meelgroup/ganak](https://github.com/meelgroup/ganak) in parallel. This README is the full brief: you need nothing else.
+
+**Round 1 is closed.** Its brief, feedback and outcome are in [rounds/round-1](rounds/round-1/SUMMARY.md). Read the summary before you start: it says what worked, what didn't, and which inputs are taken.
 
 ## Goal
 
-Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread, 3.5 GiB of address space, starting from the CNF. A new solve is what counts. Speedups on inputs that are already solved only matter if they don't come at the cost of solves.
+Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread, 3.5 GiB of address space, starting from the CNF. In this round we also care about **how** an input is solved. A general method that solves 10 inputs is worth more than a fitted one that solves 30.
 
-## Pick your target
+## Where things stand
 
-If you were given an agent number N, take target `tN`. Otherwise pick one and say which.
+[`status.csv`](status.csv) has one row per input, with columns `id,target,status,prs,best_s`. `status` is one of:
+- `develop`: develop c5445a80 solves it;
+- `confirmed`: an open PR solves it on our benchmark server;
+- `claimed`: an open PR claims it, but our server run is still in progress;
+- `open`: nobody solves it.
 
-| target | inputs | families (task: count) | related work already in Ganak or in open PRs |
-|---|---:|---|---|
-| `t01-track5b-complex` | 160 | MCC track 5b, complex weights (wmc: 160) | #177 counts exact rational and complex weights as integers (+4 solves) |
-| `t02-quantum` | 96 | quantum circuits (wmc: 86), quantum other (mc: 10) | in develop since #175 |
-| `t03-skolem` | 61 | Skolem-function counting (pmc: 38, mc: 14, wmc: 7, pwmc: 2) | none |
-| `t04-qbf-qif` | 60 | QBF counting (pmc: 26, pwmc: 2), QIF programs (wmc: 23, pwmc: 7, mc: 2) | none |
-| `t05-bayes` | 59 | Bayesian networks (pmc: 20, mc: 19, wmc: 11, pwmc: 9) | none |
-| `t06-crypto-bitvector` | 54 | crypto hashes (pmc: 34, mc: 5, pwmc: 2), bit-vector (mc: 13) | #190 solves 1 of these |
-| `t07-sat-crafted-ramsey` | 109 | SAT competition (mc: 33, wmc: 5), MaxSAT Ramsey proofs (mc: 33), crafted (mc: 13, wmc: 13, pwmc: 5) | none; develop solves none of the Ramsey inputs |
-| `t08-random` | 72 | random graph colouring (pwmc: 18, wmc: 18, pmc: 11, mc: 3), random CSP (mc: 14, wmc: 5) | #190 solves 1 of these |
-| `t09-planning-programs` | 145 | circuits, program reliability, conformant planning, SATLIB inductive inference, path analysis | #178 (low treewidth) may cover some |
-| `t10-other` | 251 | everything else, for example MCC 2026, subgraph counting, algebra | pick one cluster that shares a structure and say which; #190 solves 4 of these |
-| `t11-auction-knapsack` | 96 | auction (pmc: 46, pwmc: 5, wmc: 4), knapsack (pmc: 37, pwmc: 4): pseudo-Boolean constraints encoded as CNF | #187 counts these encodings directly and solves 20 more than develop; #188. See the note below |
-| `t12-nn` | 54 | binarised neural networks: trojan (42), two-block fairness (12) | #172 (in develop) solves the other NN inputs; #193. See the note below |
+**Work only on `open` inputs.** Treat `claimed` inputs as taken unless we tell you otherwise.
 
-Notes on what is already known:
-- **t11:** with #187, the remaining timeouts pass its shape test but run out of work budget. Its left-to-right pass over the constraint keeps 8–20 million states per layer, and tripling the budget didn't help. Solving them probably needs a better variable order or a tree-shaped decomposition. Base your work on #187 (`gh pr checkout 187`).
-- **t12:** Three earlier research rounds found no new solve. An exact sweep over the input space and summing over second-layer activation patterns both need far more than 3.5 GiB (lower bounds of 79 billion to 4 trillion states). Certifying parts of the input space on one trojan network reached 58% coverage at a falling rate, and needed hand-made choices for that network. Don't repeat these. For t12, `develop_1h` is #172's result on our server ("not run" means we didn't run it), and a separate local run of develop solved none of the 54. Base your work on #193 (`git fetch origin pull/193/head`).
-- Inputs where most of the search is wasted in UNSAT branches are #190's topic. They are still in the other targets, so check #190 before working on such an input.
+| target | inputs | open | PRs that already work on it (head) |
+|---|---:|---:|---|
+| `t01-track5b-complex` | 160 | 92 | #177 (`f46b6813`), #199 (`a1311c33`) |
+| `t02-quantum` | 96 | 66 | #198 (`0c6c65ac`), #178 (`188f2580`) |
+| `t03-skolem` | 61 | 40 | #194 (`3c760293`) |
+| `t04-qbf-qif` | 60 | 32 | #197 (`c4c6e560`) |
+| `t05-bayes` | 59 | 43 | #195 (`7ffe1f2e`) |
+| `t06-crypto-bitvector` | 54 | 52 | #190 (`63eee214`) |
+| `t07-sat-crafted-ramsey` | 109 | 96 | #196 (`2d0fa92c`) |
+| `t08-random` | 72 | 27 | #197 (`c4c6e560`) |
+| `t09-planning-programs` | 145 | 109 | #197, #190, #192 (`f732047d`) |
+| `t10-other` | 251 | 241 | #182 (`13073dd5`), #183 (`3034047e`), #190 |
+| `t11-auction-knapsack` | 96 | 65 | #187 (`8aa44489`), #200 (`ab95eed2`), #188 (`c30f7db0`) |
+| `t12-nn` | 54 | 54 | #193 (`50081bfb`); closed for now, see below |
 
-Read the PRs named in your row before you start, so you don't redo them. The other open PRs are #182 (cache eviction), #183 (tree decomposition orders) and #192 (Arjun extend).
+## Tasks for this round
+
+If you were given a task letter, take it. Otherwise pick one and say which.
+
+**A. Open territory: new structures in the big open groups.**
+- **A1:** `t10-other` (241 open). Cluster the inputs by structure, not by file name, and pick the largest cluster that develop fails on for one shared reason.
+- **A2:** `t09-planning-programs` (109 open). Most are not reached by #197's projected routes. Find out what blocks develop.
+- **A3:** `t06-crypto-bitvector` (52 open). Start with a feasibility bound: XOR-heavy or arithmetic-heavy formulas may need Gauss–Jordan or word-level reasoning.
+- **A4:** `t07` (96 open), `t05` (43) or `t03` (40). The round-1 routes are exhausted on these; look for the next structure. The large Ramsey and SAT-competition inputs in t07 are the biggest group.
+
+**B. Generalise round-1 methods, so they survive other encodings.**
+- **B1:** #197's colouring and finite-domain routes only recognise bit-encoded domains with 3–7 values. Make finite-domain recognition work for one-hot, order and log encodings, and for any domain size. Show this on re-encoded copies of solved inputs and on the 27 open t08 inputs.
+- **B2:** #187/#200 count pseudo-Boolean encodings only in the auction and knapsack families. Find other families in the 1,217 (or in solved corpora) with PB constraints encoded as CNF, and make the counter handle their encodings.
+
+**C. Independent verification of round-1 gains.**
+- **C1:** 43 of #197's t08 gains and its weighted gains have no independent check: ApproxMC and SAT enumeration don't finish. Produce one. That could be a certificate the counter emits and a small checker verifies, or a second exact method that shares no code with the route that found the count, such as d4, GPMC or SharpSAT-TD, or a separate implementation. A disagreement found here is a valuable result.
+
+**Not in this round:**
+- **t12:** round 1 bounded exact sweeps and activation-pattern sums at 79 billion to 4 trillion states. Only take t12 with a fundamentally different idea and a feasibility bound up front.
+- **t11:** its remaining timeouts need a better variable order or a tree-shaped decomposition of the PB constraint (see the round-1 feedback). Only take it with such a plan.
+- **Increments to round-1 PRs**, except where a task above needs them.
 
 ## Downloads
 
@@ -48,7 +71,7 @@ Each download link below is a release file of this repository: `https://github.c
 - `tNN-*.tar` holds that target's inputs as `tNN-*/<id>.cnf.xz`. The tars are 4–250 MB each, and `SHA256SUMS` has their checksums.
 - The files use the MCC 2024 format (`c p show`, `c p weight`). Their clauses are sorted, which doesn't change the count. The original files are in the sources listed below, at `original_path`.
 
-The `develop_1h` results come from a slightly older develop (f880, with the original clause order). Current develop may solve a few of these inputs now. Check your target's inputs with current develop first.
+The `develop_1h` column comes from a slightly older develop (f880). Use `status.csv` for the current state.
 
 ## Code and how we run it
 
@@ -60,36 +83,61 @@ The `develop_1h` results come from a slightly older develop (f880, with the orig
   `M` is 0 for mc and pmc, 1 for wmc and pwmc, and 2 for complex weights. Memory is capped with `prlimit --as=3758096384` (3.5 GiB).
 - **Benchmark machine:** an AMD EPYC 7502P (Zen 2), with **no AVX-512**. Code must build and run with AVX2 or plain C++. We run every delivered version there at 1 h against develop. You can't reach that machine, and you don't need to.
 
+## Code and how we run it
+
+- **Base:** `develop` at `c5445a80` (`git clone https://github.com/meelgroup/ganak`). If your task builds on an open PR, base on that PR's head from the table and name it. Build as in `BUILDING.md`; `.github/workflows/build.yml` shows a working build.
+- **The command we benchmark with:**
+  ```
+  ganak --mode M --threads 1 --seed 0 --prob 0 --verb 1 <file>
+  ```
+  `M` is 0 for mc and pmc, 1 for wmc and pwmc, and 2 for complex weights. Memory is capped with `prlimit --as=3758096384` (3.5 GiB).
+- **Benchmark machine:** an AMD EPYC 7502P (Zen 2), with **no AVX-512**. Code must build and run with AVX2 or plain C++.
+- **How we evaluate a delivery:**
+  1. your target inputs at 900 s;
+  2. develop at 1 h on everything you solve;
+  3. your build and develop side by side at 1 h on a fixed set of 300 control inputs that develop solves.
+
+  Aim for under 900 s per new solve.
+
 ## Rules
 
 - **Feasibility first.** Before you build anything:
-  - find what blocks develop on your target, for example from statistics, treewidth, the time spent in preprocessing against the search, or cache behaviour;
-  - estimate the work your method needs on a few inputs, in machine-independent units;
-  - drop the idea if the estimate doesn't fit 1 h and 3.5 GiB.
+  - find what blocks develop on your inputs;
+  - estimate the work your method needs in machine-independent units;
+  - drop the idea if it doesn't fit 1 h and 3.5 GiB.
 
   A negative result with a bound is a valid outcome.
-- **Work units only:** any limit or budget you add must count work (decisions, conflicts, propagations, word operations), never wall-clock time, so that runs are reproducible.
-- **No hand-tuning per input.** Ganak must decide everything from the input itself. A method that works only with parameters chosen for one input doesn't count.
+- **Work units only:** limits and budgets count work (decisions, conflicts, propagations, word operations), never wall-clock time.
+- **No hand-tuning per input or per family.** Ganak must decide everything from the CNF. Constants fitted to the inputs you are trying to solve (domain sizes, occurrence ranges, size gates) must be justified by the method, not by the data.
 - **Exactness:**
-  - CTest must pass.
-  - Add a brute-force fuzzer for your new code path, as in `scripts/fuzz_*.py` or `tests/project_order.cpp`.
-  - Develop has no reference count for these inputs, so cross-check every new solve with a second method. Either run Ganak with another search order, such as `--td 0`, or use another exact counter (d4, GPMC, SharpSAT-TD).
-  - Shuffling clauses or literals, or renumbering variables, must not change the count.
-- **No cost on solved inputs:** show that your change doesn't slow down inputs develop already solves. Name the ones you checked. A fixed overhead of about 1 s is fine.
+  - CTest must pass, and your new code path needs a brute-force fuzzer.
+  - Cross-check **every new solve with a method that shares no code with your route**: another exact counter (d4, GPMC, SharpSAT-TD), ApproxMC within its tolerance for unweighted inputs, or a certificate with a separate checker. Running Ganak again with another order (`--td 0`) is a robustness test, not an independent check.
+  - Say in `results.csv` which inputs you couldn't check independently, and why.
+- **Encoding robustness:** rerun every new solve after:
+  - renaming variables;
+  - shuffling clauses and literals;
+  - negating about half the variables (swap the weights of negated weighted variables);
+  - where it applies, one alternative encoding of the same constraints (for example one-hot instead of binary domains).
+
+  Report which variants still solve, and the work units of each.
+- **No cost on solved inputs:** declining must be cheap. Name the solved inputs you checked and the decline cost on each. We flag controls that get more than 15% and more than 5 s slower.
 
 ## Deliverable
 
 Send a single zip with:
 1. `patch/`: a `git format-patch` series against the stated base commit. It may touch only `src/`, `tests/`, `scripts/` and the build files. Leave out lab scripts, logs and data.
 2. `REPORT.md`, at most two pages:
-   - what blocks develop on your target;
+   - your task;
+   - what blocks develop;
    - your method;
-   - what you tried and dropped, and why;
+   - **how general it is**: what structure it needs and what makes it decline;
+   - what you tried and dropped;
+   - the encoding variants;
    - the cost on solved inputs;
    - your machine.
-3. `results.csv` with the columns `id,status,wall_s,count,decisions,conflicts,cross_check`. Include one row for every input of your target that you ran, solved or not.
+3. `results.csv` with the columns `id,status,wall_s,work,count,cross_check,independent_check,variants`. Include one row for every input you ran, solved or not.
 
-**No merging.** We benchmark every delivered version and open the PR ourselves.
+**No merging.** We benchmark every delivered version, open or update the PR ourselves, and post feedback in [FEEDBACK.md](FEEDBACK.md).
 
 ## Sources and licences
 
