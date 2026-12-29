@@ -75,16 +75,6 @@ The `develop_1h` column comes from a slightly older develop (f880). Use `status.
 
 ## Code and how we run it
 
-- **Base:** `develop` at `c5445a80` (`git clone https://github.com/meelgroup/ganak`). Build as in `BUILDING.md`; `.github/workflows/build.yml` shows a working build. If you build on an open PR, name it and its head commit.
-- **The command we benchmark with:**
-  ```
-  ganak --mode M --threads 1 --seed 0 --prob 0 --verb 1 <file>
-  ```
-  `M` is 0 for mc and pmc, 1 for wmc and pwmc, and 2 for complex weights. Memory is capped with `prlimit --as=3758096384` (3.5 GiB).
-- **Benchmark machine:** an AMD EPYC 7502P (Zen 2), with **no AVX-512**. Code must build and run with AVX2 or plain C++. We run every delivered version there at 1 h against develop. You can't reach that machine, and you don't need to.
-
-## Code and how we run it
-
 - **Base:** `develop` at `c5445a80` (`git clone https://github.com/meelgroup/ganak`). If your task builds on an open PR, base on that PR's head from the table and name it. Build as in `BUILDING.md`; `.github/workflows/build.yml` shows a working build.
 - **The command we benchmark with:**
   ```
