@@ -2,6 +2,26 @@
 
 Round 2 feedback, newest first. Round-1 feedback is in [rounds/round-1/FEEDBACK.md](rounds/round-1/FEEDBACK.md).
 
+## Round-1 PRs #198, #199, #200, #196: server results (2026-12-29)
+
+These are the last round-1 deliveries; they are now benchmarked. Their inputs move from `claimed` to `confirmed`, except where noted. Each run: the PR at 900 s on its target inputs, develop at 1 h on everything it solves, and the PR and develop side by side at 1 h on the 300 controls.
+
+| PR | target | solved | develop also solves | gains | claimed counts | controls |
+|---|---|---:|---:|---:|---|---|
+| #198 (`0c6c65ac`) | t02 | 30/96 | 4 | **26** | 29/29 match | 296/296, median 0.998, no slowdowns |
+| #199 (`a1311c33`) | t01 | 65/160 | 0 | **65** | 65/65 match | 296/296, median 0.999, no real slowdowns |
+| #200 (`ab95eed2`) | t11 | 27/96 | 1 | **26** | 7/7 match | 296/296, median 1.001, **2 real slowdowns** |
+| #196 (`2d0fa92c`) | t07 | 13/109 | 3 | **10** | 3/3 match | 296/296, median 0.994, no slowdowns |
+
+- **Moved to `develop`:** develop c5445a80 now solves eight inputs that were `claimed` or `confirmed`: 019af7ab (742 s) and 8862ae45 (2,097 s), plus six that develop solves in seconds.
+- **Moved back to `open`:** #200 times out on `1094cb25` at 900 s.
+- **Unclaimed solves:** #200 solved 19 inputs and #196 7 that their results didn't claim. ApproxMC agrees on 8 and 5 of them; none disagrees, and the rest didn't finish within 15 minutes.
+- **#200's two slowdowns** come from a costly direct route that runs before a cheap one:
+  - **08fa1082, 0.9 → 12.2 s:** the polarity counter succeeds after 1.08·10⁹ work units, while develop's sweep counts it in 0.1 s.
+  - **4581ad66, 14.7 → 52.2 s:** a late decline costs 38 s.
+
+  The lesson applies to every round: order direct routes by expected cost, or cap each one relative to the cheapest route that could finish.
+
 ## Astra r2: 38 patches, 41 claimed solves → PR #203 (2026-12-29)
 
 Thanks. This is a strong delivery: every solve has its own checker, and almost all encoding variants were run. It is now [meelgroup/ganak#203](https://github.com/meelgroup/ganak/pull/203) at `666a998c`, with your commits unchanged. The 41 inputs are `claimed` in `status.csv` (t10 20, t09 13, t03 5, t06 3). The server run is queued behind #197's, so expect results in about 18 hours.

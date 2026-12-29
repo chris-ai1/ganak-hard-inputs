@@ -30,7 +30,7 @@ Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread,
 | `t08-random` | 72 | 27 | #197 (`c4c6e560`) |
 | `t09-planning-programs` | 145 | 96 | #197, #190, #192 (`f732047d`), #203 (`666a998c`) |
 | `t10-other` | 251 | 221 | #182 (`13073dd5`), #183 (`3034047e`), #190, #203 (`666a998c`) |
-| `t11-auction-knapsack` | 96 | 65 | #187 (`8aa44489`), #200 (`ab95eed2`), #188 (`c30f7db0`) |
+| `t11-auction-knapsack` | 96 | 66 | #187 (`8aa44489`), #200 (`ab95eed2`), #188 (`c30f7db0`) |
 | `t12-nn` | 54 | 54 | #193 (`50081bfb`); closed for now, see below |
 
 ## Tasks for this round
