@@ -483,7 +483,7 @@ id,target,status,prs,best_s
 58782dfc2b79d7f6cc87,t10-other,open,,
 591154f22217291e2549,t07-sat-crafted-ramsey,open,,
 591906bb5c083aabfa1c,t07-sat-crafted-ramsey,open,,
-592481a461f50c7db919,t08-random,open,,
+592481a461f50c7db919,t08-random,confirmed,#197,623.0
 5944bc1b4b983a57027d,t05-bayes,open,,
 594a584be854834bf4d5,t09-planning-programs,open,,
 596caaac157299ecc2b5,t01-track5b-complex,open,,
@@ -608,7 +608,7 @@ id,target,status,prs,best_s
 78581ad356a5be905191,t07-sat-crafted-ramsey,open,,
 787dfa1c57c86a9b973d,t09-planning-programs,open,,
 78a3bb00696e96acc880,t02-quantum,open,,
-78babdf98fe8d78a9566,t08-random,open,,
+78babdf98fe8d78a9566,t08-random,confirmed,#197,708.0
 78c881f0a2cbf4544741,t03-skolem,confirmed,#194,0.0
 78e6b8173c97bf92e66a,t08-random,open,,
 791713f74ad33c53589d,t08-random,open,,

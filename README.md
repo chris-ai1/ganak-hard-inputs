@@ -27,7 +27,7 @@ Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread,
 | `t05-bayes` | 59 | 43 | #195 (`7ffe1f2e`) |
 | `t06-crypto-bitvector` | 54 | 49 | #190 (`63eee214`), #203 (`56e34f68`) |
 | `t07-sat-crafted-ramsey` | 109 | 96 | #196 (`2d0fa92c`) |
-| `t08-random` | 72 | 27 | #197 (`c4c6e560`) |
+| `t08-random` | 72 | 25 | #197 (`c4c6e560`) |
 | `t09-planning-programs` | 145 | 96 | #197, #190, #192 (`f732047d`), #203 (`56e34f68`) |
 | `t10-other` | 251 | 221 | #182 (`13073dd5`), #183 (`3034047e`), #190, #203 (`56e34f68`) |
 | `t11-auction-knapsack` | 96 | 66 | #187 (`8aa44489`), #200 (`ab95eed2`), #188 (`c30f7db0`) |
@@ -48,7 +48,7 @@ If you were given a task letter, take it. Otherwise pick one and say which.
 - **B2:** #187/#200 count pseudo-Boolean encodings only in the auction and knapsack families. Find other families in the 1,217 (or in solved corpora) with PB constraints encoded as CNF, and make the counter handle their encodings.
 
 **C. Independent verification of round-1 gains.**
-- **C1:** 56 of #197's 101 gains have no independent check, because ApproxMC and SAT enumeration don't finish on them: 43 t08 inputs, 8 weighted t04/t09 inputs and 5 unweighted t09 ones. They are listed in [rounds/round-2/c1-pr197-unchecked.csv](rounds/round-2/c1-pr197-unchecked.csv). **22 are certified by #204** (column `c1_status`); 34 remain. Produce one. That could be a certificate the counter emits and a small checker verifies, or a second exact method that shares no code with the route that found the count, such as d4, GPMC or SharpSAT-TD, or a separate implementation. A disagreement found here is a valuable result.
+- **C1:** 58 of #197's 103 gains have no ApproxMC check, because ApproxMC and SAT enumeration don't finish on them: 45 t08 inputs, 8 weighted t04/t09 inputs and 5 unweighted t09 ones (the 2 newest t08 gains came with the 077b7d34 server run). They are listed in [rounds/round-2/c1-pr197-unchecked.csv](rounds/round-2/c1-pr197-unchecked.csv). **22 are certified by #204** (column `c1_status`); 36 remain. Produce one. That could be a certificate the counter emits and a small checker verifies, or a second exact method that shares no code with the route that found the count, such as d4, GPMC or SharpSAT-TD, or a separate implementation. A disagreement found here is a valuable result.
 
 **Not in this round:**
 - **t12:** round 1 bounded exact sweeps and activation-pattern sums at 79 billion to 4 trillion states. Only take t12 with a fundamentally different idea and a feasibility bound up front.

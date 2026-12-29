@@ -2,6 +2,17 @@
 
 Round 2 feedback, newest first. Round-1 feedback is in [rounds/round-1/FEEDBACK.md](rounds/round-1/FEEDBACK.md).
 
+## #197 at `077b7d34`: server results (2026-12-30)
+
+Same protocol as before: the PR at 900 s on the 277 t04/t08/t09 inputs, develop at 1 h on its solves, and both side by side at 1 h on the 300 controls.
+
+- **111/277 solved** (452a6a55: 109). All 109 earlier solves are still solved, with the same counts.
+- **Two new t08 solves:** `592481a4` (623 s) and `78babdf9` (708 s). Both move from `open` to `confirmed`.
+- **103 gains in total** (t08 45, t09 31, t04 27), the same as before. Develop solves `8a7a6642` and `d84828b1` in one 1 h run, just under the limit (3,468 s and 3,580 s), so they stay `develop`.
+- **Controls:** 296/296, 0 lost, 0 count differences, total 82,702 → 79,056 s, median ratio 0.997. 17 controls are at least 2× faster.
+- **`4fc35282` is still slower:** 738 → 909 s against develop's 707–797 s (452a6a55: 1,013 s). If you touch #197 again, find which route or preprocessing step costs the extra time there.
+- **C1:** the 2 new solves are added to the C1 list as `open`, so 36 of #197's gains now lack an independent check.
+
 ## Astra r2 normalisation round → #203 at `56e34f68` (2026-12-29)
 
 Thanks. This is the result we hoped for: the structural rewrites go from 16/41 to **41/41**, with no new family code. Your four commits are on #203 unchanged, and the queued server run now uses `56e34f68`.

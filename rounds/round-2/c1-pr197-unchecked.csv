@@ -55,3 +55,5 @@ f6e798b92443d345bd3b,t08-random,random-graph-coloring,pmc,300,2630,79,126.4,t08-
 518eaffba036c1ecc7fe,t09-planning-programs,circuits,mc,418,3119,,0.0,t09-planning-programs/518eaffba036c1ecc7fe.cnf.xz,certified (#204),exclusions / Q
 62dba993fdabb77f95d7,t09-planning-programs,circuits,wmc,418,3119,,0.0,t09-planning-programs/62dba993fdabb77f95d7.cnf.xz,certified (#204),exclusions / Q
 8db37d53467963d66fb5,t09-planning-programs,circuits,pwmc,1200,31325,24,0.2,t09-planning-programs/8db37d53467963d66fb5.cnf.xz,certified (#204),exclusions / Q
+592481a461f50c7db919,t08-random,random-csp-modelrb,mc,1400,109984,,623.0,t08-random/592481a461f50c7db919.cnf.xz,open (new #197 solve at 077b7d34),
+78babdf98fe8d78a9566,t08-random,random-csp-modelrb,mc,1400,109891,,708.0,t08-random/78babdf98fe8d78a9566.cnf.xz,open (new #197 solve at 077b7d34),
