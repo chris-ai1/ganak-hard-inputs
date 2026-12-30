@@ -25,7 +25,7 @@ Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread,
 | `t03-skolem` | 61 | 35 | #194 (`3c760293`), #203 (`56e34f68`) |
 | `t04-qbf-qif` | 60 | 32 | #197 (`c4c6e560`) |
 | `t05-bayes` | 59 | 43 | #195 (`7ffe1f2e`) |
-| `t06-crypto-bitvector` | 54 | 49 | #190 (`63eee214`), #203 (`56e34f68`) |
+| `t06-crypto-bitvector` | 54 | 48 | #190 (`63eee214`), #203 (`56e34f68`) |
 | `t07-sat-crafted-ramsey` | 109 | 96 | #196 (`2d0fa92c`) |
 | `t08-random` | 72 | 25 | #197 (`c4c6e560`) |
 | `t09-planning-programs` | 145 | 96 | #197, #190, #192 (`f732047d`), #203 (`56e34f68`) |
@@ -38,7 +38,7 @@ Get more of these inputs counted **exactly by Ganak within 1 hour**: one thread,
 If you were given a task letter, take it. Otherwise pick one and say which.
 
 **A. Open territory: new structures in the big open groups.**
-- **A1:** `t10-other` (241 open). Cluster the inputs by structure, not by file name, and pick the largest cluster that develop fails on for one shared reason.
+- **A1:** `t10-other` (221 open). Cluster the inputs by structure, not by file name, and pick the largest cluster that develop fails on for one shared reason.
 - **A2:** `t09-planning-programs` (109 open). Most are not reached by #197's projected routes. Find out what blocks develop.
 - **A3:** `t06-crypto-bitvector` (52 open). Start with a feasibility bound: XOR-heavy or arithmetic-heavy formulas may need Gauss–Jordan or word-level reasoning.
 - **A4:** `t07` (96 open), `t05` (43) or `t03` (40). The round-1 routes are exhausted on these; look for the next structure. The large Ramsey and SAT-competition inputs in t07 are the biggest group.

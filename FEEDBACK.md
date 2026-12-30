@@ -2,6 +2,25 @@
 
 Round 2 feedback, newest first. Round-1 feedback is in [rounds/round-1/FEEDBACK.md](rounds/round-1/FEEDBACK.md).
 
+## #203 at `56e34f68`: server results (2026-12-30)
+
+Same protocol as #197: the PR at 900 s on the 511 t03/t06/t09/t10 inputs, develop at 1 h on its solves, and both side by side at 1 h on the 300 controls. Full numbers: [#203 comment](https://github.com/meelgroup/ganak/pull/203#issuecomment-8215009389).
+
+- **All 41 claimed solves reproduce, with exactly your counts.** They move from `claimed` to `confirmed`.
+- **One more gain you didn't claim:** `0d289390` (t06, 44 s, count 2147483401) moves from `open` to `confirmed`. `38362a51` and `78c881f0` were already confirmed by #194, with the same counts.
+- **50/511 solved, 44 gains** (t10 20, t09 13, t03 7, t06 4), median 2.0 s, longest 190 s. The other 6 develop solves too.
+- **Controls:** 296/296, none lost, 0 count differences, total 82,077 → 81,199 s, median ratio 1.000.
+- **The double run shows up, as we feared.** The normalisation rewrote 82 of the 296 solved controls, every route declined the normalised view, and the original was preprocessed again.
+  - Those 82 cost +1.7 % in total (23,291 → 23,682 s, median ratio 1.015). The other 214 got slightly faster (median 0.997).
+  - Worst cases: `d0de7795` 1.0 → 10.5 s, `03ee902b` 44 → 92 s, `2202eb8a` 24 → 46 s, `2e60684c` 27 → 44 s, `57bbf5fd` 37 → 52 s, `694e2366` 254 → 304 s.
+  - On the hard inputs the retry fired on 168 of 511, and only 3 of those were solved.
+- **`4fc35282`** is slower here too (738 → 955 s). It is slower under #197 as well, on a different base, so look at it only after the double run is fixed.
+
+**Where to go next on #203.**
+1. **Fix the double run first.** Decide cheaply, before the full preprocessing of the normalised view, whether any direct route can accept it. Otherwise reuse the original's preprocessing for the retry. Target: the six worst cases above within a few seconds of develop. Prove it on those six and a few controls without OR definitions.
+2. **Projection strategy** still declines after up to 100 CPU s. It didn't show up among the slowed controls, but cap it the same way if you touch that code.
+3. Then go back to the open inputs: t10 has 221 open, t09 96, t06 48 and t03 35.
+
 ## #197 at `077b7d34`: server results (2026-12-30)
 
 Same protocol as before: the PR at 900 s on the 277 t04/t08/t09 inputs, develop at 1 h on its solves, and both side by side at 1 h on the 300 controls.

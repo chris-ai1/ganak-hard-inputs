@@ -11,8 +11,8 @@ id,target,status,prs,best_s
 0097f62759225411da91,t02-quantum,open,,
 0098102ffa38907c1a7e,t02-quantum,open,,
 009a61b8c312e7ec7e5c,t09-planning-programs,confirmed,#197,0.0
-009b277aa93ecb132399,t06-crypto-bitvector,claimed,#203,42.2
-009d377803958e8d9551,t10-other,claimed,#203,1.4
+009b277aa93ecb132399,t06-crypto-bitvector,confirmed,#203,63.6
+009d377803958e8d9551,t10-other,confirmed,#203,1.9
 00a84ba1e4ddf6096e7d,t02-quantum,open,,
 00ab1416206746f0350b,t02-quantum,confirmed,#198,7.1
 00bc2e7a7fb6194cbd6d,t01-track5b-complex,open,,
@@ -50,17 +50,17 @@ id,target,status,prs,best_s
 0342aff5583bed50f2ae,t07-sat-crafted-ramsey,open,,
 0359e1237c966e00f37c,t03-skolem,confirmed,#194,0.5
 037a5f9e1646a9050d64,t02-quantum,open,,
-0386375aee2be55a5ba3,t10-other,claimed,#203,1.2
+0386375aee2be55a5ba3,t10-other,confirmed,#203,1.4
 03a189fa7569c220aecf,t02-quantum,confirmed,#198,0.2
 03bd08f1aadb75f421e8,t02-quantum,open,,
 03c3c2c74aa3609592aa,t02-quantum,confirmed,#198,32.6
 03e7efc66d0f1de6d692,t08-random,open,,
-03edc90eabce63a46b58,t10-other,claimed,#203,0.6
+03edc90eabce63a46b58,t10-other,confirmed,#203,0.6
 03f86deef4029c776091,t09-planning-programs,open,,
 03fd75ec2fd624ca8bd9,t09-planning-programs,open,,
 03feca8da6a2f04272ff,t10-other,open,,
 041756d96237a8631d19,t02-quantum,open,,
-041be8e163de66706346,t10-other,claimed,#203,2.1
+041be8e163de66706346,t10-other,confirmed,#203,3.4
 043fde92db0a850b10bf,t08-random,confirmed,#192 #197,3.8
 04514ff80926b7886d18,t03-skolem,develop,,1.6
 045a6c7b3f0fa749b008,t09-planning-programs,open,,
@@ -77,11 +77,11 @@ id,target,status,prs,best_s
 0590a3d972e754308762,t08-random,open,,
 05998b0c982a7c717526,t10-other,open,,
 05a6a4fe42fe2a665891,t03-skolem,confirmed,#194,0.3
-05b80a8bd051250aa42d,t10-other,claimed,#203,0.9
+05b80a8bd051250aa42d,t10-other,confirmed,#203,1.4
 05b8eb8f356539826c9b,t03-skolem,confirmed,#194,10.4
 05c62e79fac8f84b1f5b,t09-planning-programs,open,,
-05d8039c11ac7678467d,t10-other,claimed,#203,3.0
-05f75758e2d910223272,t10-other,claimed,#203,1.3
+05d8039c11ac7678467d,t10-other,confirmed,#203,3.6
+05f75758e2d910223272,t10-other,confirmed,#203,1.5
 06207f3cf84d837655ff,t10-other,open,,
 062f3a18b0ce14c42903,t03-skolem,open,,
 06372ac7845c00630672,t07-sat-crafted-ramsey,open,,
@@ -89,9 +89,9 @@ id,target,status,prs,best_s
 0688f0c1c40901f69ef2,t08-random,confirmed,#197,78.1
 06916c9e2b466a84d1f5,t03-skolem,confirmed,#194,1.0
 06b727b320ae2aded420,t03-skolem,open,,
-06bee368dbae7825a7fa,t09-planning-programs,claimed,#203,4.7
+06bee368dbae7825a7fa,t09-planning-programs,confirmed,#203,8.8
 06ce684ce9a96583e41c,t09-planning-programs,open,,
-06d05b94298594619d09,t03-skolem,claimed,#203,3.0
+06d05b94298594619d09,t03-skolem,confirmed,#203,5.2
 06dbcc41edd10e21673f,t03-skolem,confirmed,#194,0.4
 071dfa96e9a3b90e4335,t06-crypto-bitvector,open,,
 0743cba7c8654fe47a86,t03-skolem,confirmed,#194,0.3
@@ -110,7 +110,7 @@ id,target,status,prs,best_s
 08ad15acfa4a5f79eef7,t01-track5b-complex,open,,
 08dbf733e7be83e13190,t09-planning-programs,open,,
 08e0aad658eb3b582bee,t10-other,open,,
-090e1de59c0761d1afb5,t03-skolem,claimed,#203,2.0
+090e1de59c0761d1afb5,t03-skolem,confirmed,#203,0.3
 09788c063d39ab6ad06e,t02-quantum,open,,
 098531bcbe89647d9a3c,t09-planning-programs,open,,
 09a7f321e574072484da,t10-other,develop,,1783.8
@@ -131,13 +131,13 @@ id,target,status,prs,best_s
 0ca1914e1a3efdf49392,t01-track5b-complex,open,,
 0ce00f63c2ebe555d29f,t10-other,open,,
 0ce041d7f0f45c3e7933,t10-other,open,,
-0d289390a718406c29c0,t06-crypto-bitvector,open,,
+0d289390a718406c29c0,t06-crypto-bitvector,confirmed,#203,43.9
 0d3c29f4929077e3fa36,t10-other,open,,
 0d60d3d9bef5a0eb35f7,t09-planning-programs,open,,
 0d693ebb3fa1cff998f5,t02-quantum,open,,
-0d83be370d2386c46f39,t10-other,claimed,#203,0.5
-0d8d2f4278faf19655cb,t10-other,claimed,#203,2.6
-0da1330d036ad5bd1aa7,t10-other,claimed,#203,1.8
+0d83be370d2386c46f39,t10-other,confirmed,#203,0.6
+0d8d2f4278faf19655cb,t10-other,confirmed,#203,3.3
+0da1330d036ad5bd1aa7,t10-other,confirmed,#203,2.0
 0db638741d999036364a,t07-sat-crafted-ramsey,open,,
 0dd75f5f8cc91fac45c6,t06-crypto-bitvector,open,,
 0e0e5418cb1e04396094,t05-bayes,open,,
@@ -159,12 +159,12 @@ id,target,status,prs,best_s
 107fdaea0f07a5c0ea23,t02-quantum,confirmed,#198,5.7
 108c16c29c79c951a20c,t01-track5b-complex,open,,
 1098a8f33e8a172442c3,t06-crypto-bitvector,open,,
-10d460a9b580eec3f031,t03-skolem,claimed,#203,3.1
+10d460a9b580eec3f031,t03-skolem,confirmed,#203,0.9
 110b4d6c4f131532b326,t09-planning-programs,open,,
-111516a8e6ffca73178b,t09-planning-programs,claimed,#203,0.0
+111516a8e6ffca73178b,t09-planning-programs,confirmed,#203,0.1
 113486ee48d14514ed5d,t01-track5b-complex,confirmed,#199,7.8
 1172e52640e6f352b027,t01-track5b-complex,confirmed,#199,3.2
-11933bbcccb177962e28,t09-planning-programs,claimed,#203,0.3
+11933bbcccb177962e28,t09-planning-programs,confirmed,#203,0.4
 11b2129c43627b886ac9,t09-planning-programs,confirmed,#197,0.0
 11b6ec89bda0c7dddbb1,t10-other,confirmed,#182,3125.7
 1250c82e191a8dbe52eb,t08-random,confirmed,#197,6.7
@@ -173,9 +173,9 @@ id,target,status,prs,best_s
 128efac9fd6c9da55d86,t10-other,open,,
 12934470939e735afe6e,t08-random,confirmed,#197,455.8
 12c91869cf04b2f6dc1b,t09-planning-programs,confirmed,#197,0.1
-1302a038f8750a0689b8,t10-other,claimed,#203,0.8
+1302a038f8750a0689b8,t10-other,confirmed,#203,1.1
 13469f73ca5373dfe14b,t02-quantum,open,,
-13655d09408e59a3017c,t09-planning-programs,claimed,#203,0.0
+13655d09408e59a3017c,t09-planning-programs,confirmed,#203,0.0
 1393773662ec6b0eeb15,t03-skolem,confirmed,#194,0.2
 140c03306a6748b4c4c7,t01-track5b-complex,open,,
 1412c082774766338d12,t09-planning-programs,open,,
@@ -183,8 +183,8 @@ id,target,status,prs,best_s
 1425b3ea310203df3f1f,t10-other,open,,
 1477f567cec40ffce547,t09-planning-programs,open,,
 14e63e80236c869bbeaf,t10-other,open,,
-14ff24320ef1bec92457,t09-planning-programs,claimed,#203,0.8
-15023487e94732437050,t09-planning-programs,claimed,#203,0.0
+14ff24320ef1bec92457,t09-planning-programs,confirmed,#203,1.9
+15023487e94732437050,t09-planning-programs,confirmed,#203,0.0
 155479395b1c849f93f2,t06-crypto-bitvector,open,,
 1564fc05f6580a6c857c,t04-qbf-qif,confirmed,#197,9.1
 163555b1730ae86b2853,t01-track5b-complex,open,,
@@ -199,7 +199,7 @@ id,target,status,prs,best_s
 18c6fad1b1d37b45cadd,t09-planning-programs,open,,
 191c720b1219f57f2ecc,t04-qbf-qif,confirmed,#197,0.0
 1944dad531e8b766250b,t04-qbf-qif,confirmed,#197,0.1
-198e7faf1c6680ded6a8,t09-planning-programs,claimed,#203,2.4
+198e7faf1c6680ded6a8,t09-planning-programs,confirmed,#203,4.8
 19b2f7c12a6e5383157f,t09-planning-programs,confirmed,#197,2.3
 19bfcc5e8cf02b2728d7,t01-track5b-complex,open,,
 19d4892a9cf46a87f449,t10-other,open,,
@@ -240,7 +240,7 @@ id,target,status,prs,best_s
 1ea8a4343f96c3c4a371,t01-track5b-complex,open,,
 1edf827f40f81779cf8b,t04-qbf-qif,open,,
 1ef9175d8aa70c20d969,t10-other,open,,
-1efd32b5e4e6e29d0573,t09-planning-programs,claimed,#203,0.0
+1efd32b5e4e6e29d0573,t09-planning-programs,confirmed,#203,0.0
 1f3608a0f46b69fb7f2b,t09-planning-programs,open,,
 1f59cdc0f43874e9cd9b,t10-other,open,,
 1f5e1ce8f65dc62080be,t09-planning-programs,open,,
@@ -253,12 +253,12 @@ id,target,status,prs,best_s
 20b430e1cb8f962ddc62,t07-sat-crafted-ramsey,open,,
 20c517e3aad652c4b24c,t09-planning-programs,confirmed,#197,48.5
 20e296736089f5d33b78,t06-crypto-bitvector,open,,
-213efbd30b41647bdac0,t09-planning-programs,claimed,#203,2.7
+213efbd30b41647bdac0,t09-planning-programs,confirmed,#203,3.0
 218ed6b1f2dfb7a51aa1,t06-crypto-bitvector,open,,
 21a98a50bc19fcf2bc8f,t09-planning-programs,open,,
 2258e79cb41b88201643,t02-quantum,confirmed,#198,3.5
 22702ee5f0997f2efefa,t09-planning-programs,open,,
-228397097dc7f8eecb61,t09-planning-programs,claimed,#203,6.6
+228397097dc7f8eecb61,t09-planning-programs,confirmed,#203,13.3
 22cd327552f1d1c858b5,t02-quantum,confirmed,#198,0.1
 233dd9ee5c81350424b5,t10-other,open,,
 234ee902b02d0b3972ea,t08-random,open,,
@@ -285,7 +285,7 @@ id,target,status,prs,best_s
 25f1cfc85b85b5cd4b9e,t01-track5b-complex,confirmed,#199,2.1
 26045ac80bb66fa3bac8,t10-other,confirmed,#190,1700.3
 26da560820f59ef926de,t07-sat-crafted-ramsey,open,,
-26debad2322cb99044ce,t10-other,claimed,#203,2.9
+26debad2322cb99044ce,t10-other,confirmed,#203,4.8
 26deccd71ca9414a7413,t01-track5b-complex,confirmed,#199,1.4
 2706ffdff96fd4638cdd,t10-other,open,,
 27532270ab0f490f7099,t09-planning-programs,open,,
@@ -297,7 +297,7 @@ id,target,status,prs,best_s
 28ffe237b9134fa29a1c,t04-qbf-qif,confirmed,#197,1.8
 2907527bcb5af7ed1720,t10-other,confirmed,#183,439.0
 29266410055c4d2ae595,t07-sat-crafted-ramsey,open,,
-296482e7b663932c6312,t10-other,claimed,#203,9.6
+296482e7b663932c6312,t10-other,confirmed,#203,15.4
 29ac136bb08acc939150,t10-other,open,,
 29ad1fef1eb8b12d1fb8,t09-planning-programs,open,,
 29e169b8988e8da82f53,t09-planning-programs,confirmed,#197,0.0
@@ -315,8 +315,8 @@ id,target,status,prs,best_s
 2c28223eab2b7a95ffab,t07-sat-crafted-ramsey,open,,
 2c7879206368b6d1405d,t10-other,open,,
 2c83a5e6a13fc5d9da4f,t01-track5b-complex,open,,
-2c8a5adf17e916a68da0,t09-planning-programs,claimed,#203,0.0
-2c99c7022d5ccb77cd5b,t10-other,claimed,#203,1.7
+2c8a5adf17e916a68da0,t09-planning-programs,confirmed,#203,0.0
+2c99c7022d5ccb77cd5b,t10-other,confirmed,#203,2.2
 2c9d928e03e9ae494f8b,t10-other,confirmed,#178 #190,1878.9
 2ca945f3ff62a98bdce6,t02-quantum,confirmed,#198,1.5
 2d39dec048deed4bca22,t07-sat-crafted-ramsey,open,,
@@ -326,9 +326,9 @@ id,target,status,prs,best_s
 2e1989e583ac7eb88d00,t05-bayes,confirmed,#195,35.8
 2e36c9349f3113e5b83a,t10-other,open,,
 2e73b511372bfe1ff0fd,t10-other,open,,
-2e82a429b1f3f1dadc7b,t09-planning-programs,claimed,#203,0.0
+2e82a429b1f3f1dadc7b,t09-planning-programs,confirmed,#203,0.0
 2eff479b5fd539e951a3,t06-crypto-bitvector,open,,
-2f6627bdab4e14e34c5a,t10-other,claimed,#203,4.4
+2f6627bdab4e14e34c5a,t10-other,confirmed,#203,6.4
 2f86763252133e80d45e,t10-other,open,,
 2ff2ef3ec32bfe0ab4a9,t06-crypto-bitvector,open,,
 305fa425324920ce8acc,t10-other,open,,
@@ -360,7 +360,7 @@ id,target,status,prs,best_s
 371f224356220e5a8009,t09-planning-programs,open,,
 3754c2d467d70fca1e35,t10-other,open,,
 37842e33c971e9e3a3b2,t10-other,open,,
-38362a51464729c1737c,t03-skolem,confirmed,#194,0.0
+38362a51464729c1737c,t03-skolem,confirmed,#194 #203,0.0
 3863197126640bbeaaae,t06-crypto-bitvector,open,,
 387ab7438e9d7a330919,t10-other,open,,
 38f4a424c54dbca36bfe,t06-crypto-bitvector,open,,
@@ -405,7 +405,7 @@ id,target,status,prs,best_s
 462a748f48bcca07ebe6,t06-crypto-bitvector,open,,
 4684f83c74bd110bfa49,t07-sat-crafted-ramsey,open,,
 46b695a73c0f11912a41,t07-sat-crafted-ramsey,open,,
-473f28b44f1bca314e50,t06-crypto-bitvector,claimed,#203,49.8
+473f28b44f1bca314e50,t06-crypto-bitvector,confirmed,#203,65.2
 47522ec37c1bd9645396,t04-qbf-qif,open,,
 4757543ef5f14a4d94a7,t06-crypto-bitvector,open,,
 475dafbe62df20e1c205,t01-track5b-complex,confirmed,#199,3.9
@@ -476,7 +476,7 @@ id,target,status,prs,best_s
 575561cc4e64371d7fac,t10-other,open,,
 578ac4e131c39e1d5ef5,t06-crypto-bitvector,open,,
 57aadd1d3bb85b61905c,t01-track5b-complex,open,,
-57e170dbe4d4e2e30132,t06-crypto-bitvector,claimed,#203,39.2
+57e170dbe4d4e2e30132,t06-crypto-bitvector,confirmed,#203,57.6
 580840a01fee8f760ecd,t05-bayes,confirmed,#195,45.9
 58373f124643e96beb5f,t02-quantum,open,,
 58754116833669fa3b1e,t01-track5b-complex,open,,
@@ -534,7 +534,7 @@ id,target,status,prs,best_s
 63e4213fff98773c7b13,t10-other,open,,
 63ecbdbaf8afa5fd429c,t10-other,open,,
 63ecc4c78a80fe3b5fcc,t08-random,open,,
-643f08bc85e90d9d90b4,t10-other,claimed,#203,1.2
+643f08bc85e90d9d90b4,t10-other,confirmed,#203,1.3
 643f0bb2699226b9b182,t08-random,open,,
 65a0e363d2dd7fa51174,t06-crypto-bitvector,open,,
 65fcbaf7b68b4a750cc2,t01-track5b-complex,open,,
@@ -609,7 +609,7 @@ id,target,status,prs,best_s
 787dfa1c57c86a9b973d,t09-planning-programs,open,,
 78a3bb00696e96acc880,t02-quantum,open,,
 78babdf98fe8d78a9566,t08-random,confirmed,#197,708.0
-78c881f0a2cbf4544741,t03-skolem,confirmed,#194,0.0
+78c881f0a2cbf4544741,t03-skolem,confirmed,#194 #203,0.0
 78e6b8173c97bf92e66a,t08-random,open,,
 791713f74ad33c53589d,t08-random,open,,
 797c89a7af18da57143f,t07-sat-crafted-ramsey,open,,
@@ -655,10 +655,10 @@ id,target,status,prs,best_s
 8210644042247a0dffd3,t10-other,open,,
 82e2e87e0fc32eb3f746,t10-other,open,,
 82f763896c04fad8842d,t01-track5b-complex,open,,
-834bdcfa35786c342247,t03-skolem,claimed,#203,4.1
+834bdcfa35786c342247,t03-skolem,confirmed,#203,3.6
 8355828f57ceacb36644,t10-other,open,,
 83bf2f5e9133eadd6464,t09-planning-programs,open,,
-841d0265e6395695c969,t10-other,claimed,#203,40.8
+841d0265e6395695c969,t10-other,confirmed,#203,51.2
 8423e008452cb527d35b,t05-bayes,open,,
 842aae4b5dd94bb70775,t01-track5b-complex,open,,
 84456897f138d2801c58,t01-track5b-complex,open,,
@@ -718,7 +718,7 @@ id,target,status,prs,best_s
 90e9eb229f7f18cf44fd,t07-sat-crafted-ramsey,open,,
 910a086f005680224b54,t05-bayes,open,,
 9114837ae77ab77228a5,t08-random,open,,
-911c99f53bde8c006b42,t03-skolem,claimed,#203,0.1
+911c99f53bde8c006b42,t03-skolem,confirmed,#203,0.1
 9163ee2b3c14a55510df,t06-crypto-bitvector,open,,
 916609ffa441b23960ed,t10-other,open,,
 91747b05a927ef06bb5e,t05-bayes,confirmed,#195,38.4
@@ -786,7 +786,7 @@ a62a4b24031538becb0d,t01-track5b-complex,open,,
 a67175fa89d2b3552fc4,t02-quantum,open,,
 a77fa9ff67727583f986,t09-planning-programs,open,,
 a780626c583282608b4c,t07-sat-crafted-ramsey,confirmed,#196,0.0
-a7d46e4ffee78c6bc83b,t10-other,claimed,#203,0.3
+a7d46e4ffee78c6bc83b,t10-other,confirmed,#203,0.4
 a7ee53c1f7e27d72ecdf,t09-planning-programs,open,,
 a812c4c45d607dfe4697,t02-quantum,confirmed,#198,0.1
 a82402d7e2edb136bfcc,t08-random,confirmed,#197,1.9
@@ -899,7 +899,7 @@ c979a2ca45cf3e719f2e,t04-qbf-qif,open,,
 ca4a90ddd51887edc23d,t10-other,open,,
 ca618c6e83820c476e13,t01-track5b-complex,confirmed,#199,6.6
 ca6c41f10b37565fd0ff,t01-track5b-complex,confirmed,#199,19.7
-ca7c514c354f66649b5a,t10-other,claimed,#203,55.2
+ca7c514c354f66649b5a,t10-other,confirmed,#203,86.8
 caf720b549366fb62a85,t10-other,open,,
 caf905bef1c77c32b540,t01-track5b-complex,open,,
 cb0d7444e0839398f4d0,t01-track5b-complex,confirmed,#199,2.2
@@ -918,7 +918,7 @@ d1c28207f9c65a6a54ea,t04-qbf-qif,open,,
 d236167a741ef31c8584,t10-other,confirmed,#190,3551.0
 d2617d99c409c0883c7f,t01-track5b-complex,confirmed,#199,1.0
 d288449cf64615bbb34b,t10-other,open,,
-d2b6cc0e0cd248786717,t10-other,claimed,#203,
+d2b6cc0e0cd248786717,t10-other,confirmed,#203,70.7
 d3048c69ea853f0b4759,t07-sat-crafted-ramsey,open,,
 d32ee6b5464bb0fe2f68,t10-other,open,,
 d3454f3780b9a8973a39,t03-skolem,open,,
@@ -966,7 +966,7 @@ dedea0a4bc58710bd524,t01-track5b-complex,open,,
 deebd726ad351ea7d88e,t04-qbf-qif,confirmed,#197,17.5
 dfb10e1d2183f6d25866,t01-track5b-complex,open,,
 dfd26659c59b6b22c66d,t05-bayes,confirmed,#195,1.5
-e015542959828c1dc7a5,t09-planning-programs,claimed,#203,144.4
+e015542959828c1dc7a5,t09-planning-programs,confirmed,#203,189.9
 e090741a50a36adcfb65,t09-planning-programs,open,,
 e09566662b491ef9e2ad,t10-other,open,,
 e0aabd8531e1d5507b6a,t01-track5b-complex,confirmed,#199,1.1
