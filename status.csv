@@ -234,7 +234,7 @@ id,target,status,prs,best_s
 1e1ee6e887b70320a8c8,t01-track5b-complex,confirmed,#178 #199,0.7
 1e36c923498c56e513b4,t07-sat-crafted-ramsey,open,,
 1e3bfb1dcc80b85fa779,t01-track5b-complex,open,,
-1e3eb24fff0c85d2f6de,t09-planning-programs,open,,
+1e3eb24fff0c85d2f6de,t09-planning-programs,confirmed,#182,289.2
 1e5e3829849fa1721276,t10-other,open,,
 1e7a1e77758c0184ee2e,t06-crypto-bitvector,open,,
 1ea8a4343f96c3c4a371,t01-track5b-complex,open,,
