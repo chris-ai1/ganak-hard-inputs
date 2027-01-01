@@ -547,7 +547,7 @@ id,target,status,prs,best_s
 67d969f0cef1f6d5d505,t08-random,open,,
 67eddb837376f1ba5c27,t10-other,open,,
 680d54605022467318b3,t04-qbf-qif,open,,
-683d96c2c20efc88fe33,t10-other,open,,
+683d96c2c20efc88fe33,t10-other,confirmed,#197,0.0
 684f03d51539cf1d6242,t05-bayes,open,,
 687a013cfe5db84ba775,t10-other,open,,
 68a7f76fb67f96ded504,t01-track5b-complex,open,,
@@ -1032,7 +1032,7 @@ f69361680e0282c8d49e,t02-quantum,confirmed,#198,5.0
 f6b796477626e8639145,t10-other,open,,
 f6e798b92443d345bd3b,t08-random,confirmed,#197,126.4
 f6fa074ff4d4bfe38b2f,t07-sat-crafted-ramsey,confirmed,#196,0.1
-f751e650461cd58c762e,t10-other,open,,
+f751e650461cd58c762e,t10-other,confirmed,#203+#197 (together only),1.0
 f774cf4226d18c6fe8a7,t10-other,open,,
 f7f11a732cd7ee232e92,t08-random,open,,
 f80729512f9956f72627,t01-track5b-complex,open,,
